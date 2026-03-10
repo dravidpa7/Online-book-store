@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import Bookofday from './pages/BookOfTheDay';
 import Explore from './pages/Explore';
 import Cart from './pages/Cart';
+import PageNotFound from './ErrorPage/PageNotFound';
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
           <Route path="/bookofday" element={<Bookofday />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="*" element={<PageNotFound />} />
         </Routes>
       </BrowserRouter>
     </>
