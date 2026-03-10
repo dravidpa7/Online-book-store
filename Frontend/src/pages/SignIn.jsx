@@ -28,7 +28,7 @@ function SignIn({
                 labelData={"userName"}
                 handleFunction = {handleUserInput}
             />
-            {visible.name && <p className="text-danger"> <i class="bi bi-exclamation-triangle"></i> Enter valid user name</p>}
+            {visible.name && <p className="text-danger"> <i className="bi bi-exclamation-triangle"></i> Enter valid user name</p>}
 
             <Inputbox
                 inputType = {"password"}
@@ -38,7 +38,7 @@ function SignIn({
                 id= "password"
                 labelData="password"
             />
-            {visible.name && <p className="text-danger"> <i class="bi bi-exclamation-triangle"></i> Enter valid user name</p>}
+            {visible.name && <p className="text-danger"> <i className="bi bi-exclamation-triangle"></i> Enter valid user name</p>}
 
 
             <Button buttonName={'Login'} />

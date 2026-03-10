@@ -10,7 +10,7 @@ function Card(prop){
                     <h5 className="card-title fw-bold">${prop.price}</h5>
                     <p className="card-text">{prop.title}</p>
                     <p >{prop.descrption}</p>
-                    <a href="#" className="btn btn-primary"><i class="bi bi-cart"></i> Add to cart</a>
+                    <a href="#" className="btn btn-primary"><i className="bi bi-cart"></i> Add to cart</a>
                 </div>
             </div>
         </>

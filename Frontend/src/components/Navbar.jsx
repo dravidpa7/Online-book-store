@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 
 function NavBar(){
      
@@ -11,10 +12,10 @@ function NavBar(){
                 <div className="collapse navbar-collapse justify-content-end" id="navbarText">
                     <ul className="navbar-nav">
                         <li className="nav-item mx-lg-4">
-                            <a className="nav-link active" aria-current="page" href="#">Home</a>
+                            <Link to="/" className="nav-link active">Home</Link>
                         </li>
                         <li className="nav-item  mx-lg-4">
-                            <a className="nav-link" href="#">Book of the Day</a>
+                            <Link to="/bookofday" className="nav-link">Book of the Day</Link>
                         </li>
                         <li className="nav-item  mx-lg-4">
                             <a className="nav-link" href="#">Explore</a>
@@ -26,7 +27,7 @@ function NavBar(){
                             <a className="nav-link" href="#">Sell your book</a>
                         </li>
                         <li className="nav-item  mx-lg-4">
-                            <a className="nav-link" href="#"><i class="bi bi-cart"></i></a>
+                            <a className="nav-link" href="#"><i className="bi bi-cart"></i></a>
                         </li>
 
                     </ul>
