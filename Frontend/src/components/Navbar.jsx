@@ -18,7 +18,7 @@ function NavBar(){
                             <Link to="/bookofday" className="nav-link">Book of the Day</Link>
                         </li>
                         <li className="nav-item  mx-lg-4">
-                            <a className="nav-link" href="#">Explore</a>
+                            <Link to="/explore" className="nav-link">Explore</Link>
                         </li>
                         <li className="nav-item  mx-lg-4">
                             <a className="nav-link" href="#">Shop</a>
