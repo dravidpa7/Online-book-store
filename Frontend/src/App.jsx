@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router';
 // import './App.css'
 import Auth from './pages/Auth';
 import Home from './pages/Home';
+import Bookofday from './pages/BookOfTheDay';
 
 function App() {
 
@@ -11,6 +12,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/bookofday" element={<Bookofday />} />
         </Routes>
       </BrowserRouter>
     </>
