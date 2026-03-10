@@ -55,3 +55,25 @@ export const userLogin = async(req,res)=>{
         })
     }
 }
+
+export const userLogout = async (req , res)=>{
+    try {
+        const userId = req.body.userId
+
+        const currentUser = await UserData.findOne({
+            where: { userId },
+        });
+
+        if(userId == currentUser.userId){
+            currentUser.active = false;
+            await currentUser.save();
+            return res.send(currentUser).status(200)
+        }
+
+    } catch (error) {
+        return res.json({
+            success: false,
+            status: error.message        
+        })
+    }
+}
