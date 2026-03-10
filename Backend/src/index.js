@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import dbConfiq from "./confiq/dbConfig.js";
+import userRoutes from "./router/user.route.js";
 
 // initialize 
 const app = express();
@@ -8,9 +9,9 @@ const app = express();
 app.use(express.json());
 
 // Routes
-app.get("/", (req, res) => {
-  console.log("Home");
-  res.send("Home");
+app.use('/api/v1/user',userRoutes);
+app.get('/', (req, res) => {
+    res.send('Hello, World!');
 });
 
 // Connections

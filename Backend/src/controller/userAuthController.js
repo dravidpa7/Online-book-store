@@ -1,0 +1,57 @@
+import { v4 as uuidv4 } from 'uuid';
+import UserData from '../model/UserData.js';
+
+export const userSignUp = async(req,res)=>{
+    try {
+        const {name,mail,role,password,active} = req.body
+        const user = await UserData.create(
+            {
+                userId: uuidv4(),
+                name,
+                mail,
+                role,
+                password,
+                active,
+            }
+        )
+        res.status(201).send(user);
+    } catch (error) {
+        return res.json({
+            status : "error",
+            message : error.message
+        })
+    }
+}
+
+
+export const userLogin = async(req,res)=>{
+    try {
+
+        const { mail, password } = req.body
+
+        const currentUser = await UserData.findOne({
+            where: { mail },
+        });
+
+        if (!currentUser) {
+            return res.json({
+                status: "user does not exist",
+                success: false
+            })
+        }
+
+        if (currentUser.password == password && currentUser.mail == mail) {
+            currentUser.active = true
+            await currentUser.save();
+            return res.send(currentUser).status(200)
+        }
+
+        res.status(401).send("wrong password or email")
+
+    } catch (error) {
+        return res.json({
+            status : "error",
+            message : error.message
+        })
+    }
+}
