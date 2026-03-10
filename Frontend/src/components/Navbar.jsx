@@ -27,9 +27,8 @@ function NavBar(){
                             <a className="nav-link" href="#">Sell your book</a>
                         </li>
                         <li className="nav-item  mx-lg-4">
-                            <a className="nav-link" href="#"><i className="bi bi-cart"></i></a>
+                            <Link to="/cart" className="nav-link"><i className="bi bi-cart"></i></Link>
                         </li>
-
                     </ul>
                 </div>
             </div>
