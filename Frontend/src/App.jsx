@@ -4,6 +4,7 @@ import Auth from './pages/Auth';
 import Home from './pages/Home';
 import Bookofday from './pages/BookOfTheDay';
 import Explore from './pages/Explore';
+import Cart from './pages/Cart';
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
           <Route path="/auth" element={<Auth />} />
           <Route path="/bookofday" element={<Bookofday />} />
           <Route path="/explore" element={<Explore />} />
+          <Route path="/cart" element={<Cart />} />
         </Routes>
       </BrowserRouter>
     </>
