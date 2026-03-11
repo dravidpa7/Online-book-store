@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import * as service from '../service/service.js';
-import CreateBook from '../model/CreateBook.js';
+import handleBooksData from '../model/CreateBook.js';
 
 
 export const uploadFile = async (req, res, next) => {
@@ -15,7 +15,7 @@ export const uploadFile = async (req, res, next) => {
         let removedPath = response.url.split("/home/Dravid/CD/Project/Online-book-store/Backend/src").pop();
         let mergePath = `http://localhost:3000${removedPath}`
 
-        const bookCreation = await CreateBook.create(
+        const bookCreation = await handleBooksData.create(
             {
                 bookId: uuidv4(),
                 bookName,
