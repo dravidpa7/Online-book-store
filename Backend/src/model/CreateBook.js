@@ -1,7 +1,7 @@
 import { DataTypes, UUID } from "sequelize";
 import dbConfiq from "../confiq/dbConfig.js";
 
-const CreateBook = dbConfiq.define(
+const handleBooksData = dbConfiq.define(
     'Products',
     {
         bookId: {
@@ -36,4 +36,4 @@ const CreateBook = dbConfiq.define(
     }
 )
 
-export default CreateBook
+export default handleBooksData
