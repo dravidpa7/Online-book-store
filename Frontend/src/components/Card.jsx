@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 function Card(prop) {
   return (
     <>
@@ -12,7 +10,7 @@ function Card(prop) {
           width={200}
         />
         <div className="card-body">
-          <h5 className="card-title fw-bold">${prop.price}</h5>
+          {prop.price?(<h5 className="card-title fw-bold">${prop.price}</h5>):('')}
           <p className="card-text fw-bold">{prop.title}</p>
           <p>{prop.descrption}</p>
           {prop.access ? (
