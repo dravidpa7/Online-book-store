@@ -1,18 +1,16 @@
 import "dotenv/config";
 import express from "express";
+import app from "./server.js";
 import dbConfiq from "./confiq/dbConfig.js";
 import userRoutes from "./router/user.route.js";
-
-// initialize 
-const app = express();
+import adminRoutes from "./router/admin.route.js";
 
 app.use(express.json());
+app.use('/uploads',express.static('src/uploads'))
 
 // Routes
 app.use('/api/v1/user',userRoutes);
-app.get('/', (req, res) => {
-    res.send('Hello, World!');
-});
+app.use('/api/v1/admin',adminRoutes)
 
 // Connections
 app.listen(process.env.PORT, async () => {
