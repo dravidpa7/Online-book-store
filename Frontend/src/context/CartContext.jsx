@@ -1,22 +1,29 @@
-import { createContext } from "react";
+import { createContext, useContext } from "react";
+import { useState } from "react";
 
-export const CartContext = createContext();
+const CartContext = createContext();
 
-// function CartProvider({children}){
-//     const [cart,setCart] = useState([])
+export const CartProvider = ({children})=>{
+    const [cart,setCart] = useState([])
     
-//     const addToCart = (product) => {
-//         setCart((prevCart) => {
-//             const updatedCart = [...prevCart, product];
-//             return updatedCart;
-//         })
-//     };
+    const addToCart = (product) => {
+        setCart((prevCart) => {
+            const updatedCart = [...prevCart, product];
+            return updatedCart;
+        })
+    };
 
-//     return(
-//         <CartContext.Provider value={{cart,setCart,addToCart}}>
-//           {children}
-//         </CartContext.Provider>
-//     )
-// }
+    return(
+        <CartContext.Provider value={{cart,setCart,addToCart}}>
+          {children}
+        </CartContext.Provider>
+    )
+}
 
-// export default CartProvider
+export const useCart = () => {
+    const context = useContext(CartContext);
+    if (!context) {
+        throw new Error("useCart must be used within CartProvider");
+    }
+    return context;
+};

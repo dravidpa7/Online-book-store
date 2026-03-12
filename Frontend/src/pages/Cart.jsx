@@ -1,11 +1,11 @@
 import NavBar from "../components/Navbar"
 import Card from "../components/Card"
-import { useContext } from "react";
-import { CartContext } from "../context/CartContext";
-
+// import { useContext } from "react";
+// import  {CartContext}  from "../customHook/useCart";
+import { useCart } from "../context/CartContext";
 
 function Cart(){
-    const seletedProducts = useContext(CartContext);
+    const seletedProducts = useCart()
     const fetchProduct = seletedProducts.cart
 
     let Shipping = 100

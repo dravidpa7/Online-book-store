@@ -26,7 +26,7 @@ function Card({
             <button
               href="#"
               className={condition ? "btn btn-primary" : "btn btn-danger"}
-              onClick={()=>setCart(prev=>[...prev,{title,price,img,descrption,}])}
+              onClick={()=>setCart({title,price,img,descrption,})}
             >
               {condition ? (
                 <i className="bi bi-cart" ></i>
