@@ -1,35 +1,42 @@
-function Card(prop) {
+function Card({ 
+                title,
+                price,
+                img,
+                descrption,
+                access,
+                buttonName,
+                condition,
+                setCart}) {
+  
   return (
     <>
       <div className="card " style={{ width: "15rem" }}>
         <img
-          src={prop.img}
+          src={img}
           className="my-2 mx-1 rounded-3"
           alt="..."
           height={200}
           width={200}
         />
         <div className="card-body">
-          {prop.price?(<h5 className="card-title fw-bold">${prop.price}</h5>):('')}
-          <p className="card-text fw-bold">{prop.title}</p>
-          <p>{prop.descrption}</p>
-          {prop.access ? (
+          {price?(<h5 className="card-title fw-bold">${price}</h5>):('')}
+          <p className="card-text fw-bold">{title}</p>
+          <p>{descrption}</p>
+          {access ? (
             <button
               href="#"
-              className={prop.condition ? "btn btn-primary" : "btn btn-danger"}
+              className={condition ? "btn btn-primary" : "btn btn-danger"}
+              onClick={()=>setCart(prev=>[...prev,{title,price,img,descrption,}])}
             >
-              {prop.condition ? (
-                <i className="bi bi-cart"></i>
+              {condition ? (
+                <i className="bi bi-cart" ></i>
               ) : (
                 <i className="bi bi-trash3"></i>
               )}
-              {prop.buttonName}
-            </button>
-          ) : (
-            ""
-          )}
+              {buttonName}
+            </button>) : ("")}
         </div>
-        <p>{prop.condition}</p>
+        <p>{condition}</p>
       </div>
     </>
   );
