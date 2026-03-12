@@ -2,6 +2,7 @@ import Inputbox from '../components/Inputbox';
 import Button from '../components/Button';
 import '../index.css'
 import ErrorLabel from '../components/ErrorLabel';
+import Dropdown from '../components/DropDown';
 
 function SignUp({
         setterFunction,
@@ -22,11 +23,11 @@ function SignUp({
               id= "name"
               labelData = "Username"
           />
-            <ErrorLabel
-                type={visible.name}
-                text="Enter valid user name"
-            />
-        
+          <ErrorLabel
+              type={visible.name}
+              text="Enter valid user name"
+          />
+
           <Inputbox
               inputType = {"email"}
               placeHolder = {"Enter email name"}
@@ -36,7 +37,18 @@ function SignUp({
               labelData="Email"
           />
           
+          <Dropdown 
+            name='role'
+            labelName="Role"
+            id='role'
+            initialValue={userDetail}
+            setterFunction={setUserDetail} 
+            />
 
+          <ErrorLabel
+                type={visible.role}
+                text="Role should not default"
+            />
 
           <Inputbox
               inputType = {"text"}
@@ -46,10 +58,10 @@ function SignUp({
               id= {"password"}
               labelData={"Password"}
           />
-            <ErrorLabel
-                type={visible.password}
-                text="Enter valid password"
-            />
+          <ErrorLabel
+              type={visible.password}
+              text="Enter valid password"
+          />
 
 
           <Inputbox

@@ -3,7 +3,7 @@ import UserData from '../model/UserData.js';
 
 export const userSignUp = async(req,res)=>{
     try {
-        const {name,mail,role,password,active} = req.body
+        const {name,mail,role,password,active=true} = req.body
         const user = await UserData.create(
             {
                 userId: uuidv4(),
@@ -34,7 +34,7 @@ export const userLogin = async(req,res)=>{
         });
 
         if (!currentUser) {
-            return res.json({
+            return res.status(401).json({
                 status: "user does not exist",
                 success: false
             })

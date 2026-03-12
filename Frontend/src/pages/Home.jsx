@@ -3,24 +3,13 @@ import NavBar from "../components/Navbar";
 import Card from "../components/Card";
 import sectionImg from "../assets/about.png";
 import Footer from "../components/Footer";
-import { useState, useEffect } from "react";
 import AboutSection from "../components/AboutSection";
+import useFetchAllData from "../customHook/useFetchAllData";
 
 function Home() {
-  console.log(`${import.meta.env.VITE_URL}v1/user/products`);
-
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    async function fetchData() {
-      const response = await fetch(
-        `${import.meta.env.VITE_URL}v1/user/products`,
-      );
-      const data = await response.json();
-      setProducts(data);
-    }
-    fetchData();
-  }, []);
+  // const _END_POINT = '/user/products'
+  const _END_POINT = import.meta.env.VITE_URL
+  const fetchProduct = useFetchAllData(_END_POINT);
 
   return (
     <>
@@ -30,14 +19,13 @@ function Home() {
         <h1 className="text-center my-5">Best Seller Books</h1>
 
         <div className="row d-flex justify-content-center gap-4">
-          {products.length === 0 ? (
+          {fetchProduct.length === 0 ? (
             <p>Loading Products...</p>
           ) : (
-            products.map((product) => (
+            fetchProduct.map((product) => (
               <Card
                 key={product.bookId}
                 title={product.bookName}
-                price={product.price}
                 img={product.filePath}
                 descrption={product.descrption}
                 access={false}

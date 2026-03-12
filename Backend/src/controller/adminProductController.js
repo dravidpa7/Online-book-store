@@ -29,7 +29,6 @@ export const uploadFile = async (req, res, next) => {
         res.status(201).send(bookCreation);
 
     } catch (error) {
-        console.log(error);
         res.send({ errorName:error.name, errorMessage:error.message });   
     }
 }

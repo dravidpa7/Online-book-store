@@ -1,34 +1,25 @@
-import { useState } from "react";
 import Inputbox from '../components/Inputbox';
 import Button from '../components/Button';
-
+import ErrorLabel from "../components/ErrorLabel";
 
 function SignIn({
         setterFunction,
+        validateUser,
+        setValidateUser,
         visible,
     }){
-    const [validateUser, setValidateUser] = useState({
-        email:"",
-        password:""
-    })
-    
-    const handleUserInput = (id,e) =>{
-        setterFunction(prev => ({...prev, [id]: e}))
-    }
 
     return(
         <>
             <h4>Welcome Back!</h4>
             <Inputbox
-                inputType = {"text"}
-                placeHolder = {"User name"}
+                inputType = {"email"}
+                placeHolder = {"Email id"}
                 intialValue = {validateUser}
                 setterFunction = {setValidateUser}
-                id= {"userName"}
-                labelData={"userName"}
-                handleFunction = {handleUserInput}
+                id= {"email"}
+                labelData={"email"}
             />
-            {visible.name && <p className="text-danger"> <i className="bi bi-exclamation-triangle"></i> Enter valid user name</p>}
 
             <Inputbox
                 inputType = {"password"}
@@ -38,8 +29,11 @@ function SignIn({
                 id= "password"
                 labelData="password"
             />
-            {visible.name && <p className="text-danger"> <i className="bi bi-exclamation-triangle"></i> Enter valid user name</p>}
 
+            <ErrorLabel
+                type={visible.email}
+                text="check user id or email"
+            />
 
             <Button buttonName={'Login'} />
             <p className='m-2'>Don't have an account?<span className='fw-bold text-primary' role="button" onClick={()=> setterFunction(true)}> Register </span></p>   
