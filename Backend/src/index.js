@@ -29,7 +29,6 @@ app.listen(process.env.PORT, async () => {
       .catch((error) => {
         console.error("An error occurred:", error);
       });
-
   } catch (error) {
     console.log(error);
   }

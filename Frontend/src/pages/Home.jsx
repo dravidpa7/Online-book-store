@@ -7,7 +7,8 @@ import AboutSection from "../components/AboutSection";
 import useFetchAllData from "../customHook/useFetchAllData";
 
 function Home() {
-  const _END_POINT = 'v1/user/products'
+  // const _END_POINT = '/user/products'
+  const _END_POINT = import.meta.env.VITE_URL
   const fetchProduct = useFetchAllData(_END_POINT);
 
   return (
