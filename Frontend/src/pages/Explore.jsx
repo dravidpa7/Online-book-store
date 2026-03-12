@@ -3,13 +3,15 @@ import bookImg from "../assets/Book.png";
 import Card from "../components/Card";
 import Footer from "../components/Footer";
 import useFetchAllData from "../customHook/useFetchAllData";
-// import { useContext } from "react";
-
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 function Explore() {
-  const _END_POINT = "v1/user/products";
+  const _END_POINT = import.meta.env.VITE_URL
   const fetchProduct = useFetchAllData(_END_POINT);
-//   const user = useContext(UserContext);
+
+  const cartData = useContext(CartContext)
+  console.log("🚀 ~ Explore ~ cart:", cartData.cart)
 
   return (
     <>
@@ -39,6 +41,7 @@ function Explore() {
                 access={true}
                 buttonName=" Add to cart"
                 condition={true}
+                setCart={cartData.setCart}
               />
             ))
           )}
