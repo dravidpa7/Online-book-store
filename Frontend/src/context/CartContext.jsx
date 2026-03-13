@@ -4,8 +4,7 @@ import { useState } from "react";
 const CartContext = createContext();
 
 export const CartProvider = ({children})=>{
-    const [cart,setCart] = useState([])
-    
+    const [cart,setCart] = useState([])    
     const addToCart = (product) => {
         setCart((prevCart) => {
             const updatedCart = [...prevCart, product];
@@ -13,8 +12,17 @@ export const CartProvider = ({children})=>{
         })
     };
 
+    const removeCart = (product) => {  
+        
+        function update(){
+            return cart.filter( p => p.bookId != product.bookId)
+        }
+        setCart(()=>update())
+        };
+
+
     return(
-        <CartContext.Provider value={{cart,setCart,addToCart}}>
+        <CartContext.Provider value={{cart,setCart,addToCart,removeCart}}>
           {children}
         </CartContext.Provider>
     )
