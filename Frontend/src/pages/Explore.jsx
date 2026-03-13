@@ -7,7 +7,6 @@ import useFetchAllData from "../customHook/useFetchAllData";
 function Explore() {
   const _END_POINT = import.meta.env.VITE_URL
   const fetchProduct = useFetchAllData(_END_POINT);
-  console.log("🚀 ~ Explore ~ fetchProduct:", fetchProduct)
 
   return (
     <>
