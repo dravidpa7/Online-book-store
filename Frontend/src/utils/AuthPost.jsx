@@ -7,13 +7,12 @@ export const authPost=()=> function (END_POINT, data,visible=null,setterVisible=
     const navigate = useNavigate();
 
     axios({url:(import.meta.env.VITE_BASE_URL + END_POINT),data,method:"POST"})
-        .then((response)=>{
-            console.log("Posted Successful",response);
+        .then(()=>{
             navigate('/')
         })
         .catch((err) => {
             setterVisible({...visible,email:true});
-            console.log("Error creating post",err.message);
+            console.error("Error creating post",err.message);
         });
 
 }

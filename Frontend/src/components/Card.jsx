@@ -1,12 +1,17 @@
+import { useCart } from "../context/CartContext";
+
 function Card({ 
-                title,
+                bookId,
+                bookName,
                 price,
                 img,
                 descrption,
                 access,
                 buttonName,
                 condition,
-                setCart}) {
+              }) {
+  
+  const {addToCart,removeCart} = useCart()
   
   return (
     <>
@@ -20,21 +25,25 @@ function Card({
         />
         <div className="card-body">
           {price?(<h5 className="card-title fw-bold">${price}</h5>):('')}
-          <p className="card-text fw-bold">{title}</p>
+          <p className="card-text fw-bold">{bookName}</p>
           <p>{descrption}</p>
-          {access ? (
-            <button
-              href="#"
-              className={condition ? "btn btn-primary" : "btn btn-danger"}
-              onClick={()=>setCart(prev=>[...prev,{title,price,img,descrption,}])}
-            >
-              {condition ? (
-                <i className="bi bi-cart" ></i>
-              ) : (
-                <i className="bi bi-trash3"></i>
-              )}
-              {buttonName}
-            </button>) : ("")}
+            {
+              access?(
+                condition?(
+                  <button className="btn btn-primary"
+                    onClick={()=>addToCart({bookId,bookName,price,img,descrption,},console.log("ADDED :",bookId,bookName,price,img,descrption))}
+                  >
+                    <i className="bi bi-cart" /> {buttonName}
+                  </button>
+                ):(
+                  <button className="btn btn-danger"
+                  onClick={()=>removeCart({bookId,bookName,price,img,descrption,},console.log("DELET:",bookId,bookName,price,img,descrption))}
+                  >
+                    <i className="bi bi-trash3" /> {buttonName}
+                  </button>
+                )    
+              ):(" ")
+            }
         </div>
         <p>{condition}</p>
       </div>

@@ -1,11 +1,9 @@
 import NavBar from "../components/Navbar"
 import Card from "../components/Card"
-import { useContext } from "react";
-import { CartContext } from "../context/CartContext";
-
+import { useCart } from "../context/CartContext";
 
 function Cart(){
-    const seletedProducts = useContext(CartContext);
+    const seletedProducts = useCart()
     const fetchProduct = seletedProducts.cart
 
     let Shipping = 100
@@ -32,7 +30,8 @@ function Cart(){
                         fetchProduct.map((product) => (
                         <Card
                             key={product.bookId}
-                            title={product.bookName}
+                            bookId={product.bookId}
+                            bookName={product.bookName}
                             price={product.price}
                             img={product.img}
                             descrption={product.descrption}
