@@ -21,10 +21,10 @@ function NavBar(){
                             <Link to="/explore" className="nav-link">Explore</Link>
                         </li>
                         <li className="nav-item  mx-lg-4">
-                            <a className="nav-link" href="#">Shop</a>
+                            <Link  to="/personalization" className="nav-link" >Personalization</Link>
                         </li>
                         <li className="nav-item  mx-lg-4">
-                            <a className="nav-link" href="#">Sell your book</a>
+                            <Link to='/sellbook' className="nav-link">Sell your book</Link>
                         </li>
                         <li className="nav-item  mx-lg-4">
                             <Link to="/cart" className="nav-link"><i className="bi bi-cart"></i></Link>
