@@ -1,7 +1,5 @@
 import NavBar from "../components/Navbar"
 import Card from "../components/Card"
-// import { useContext } from "react";
-// import  {CartContext}  from "../customHook/useCart";
 import { useCart } from "../context/CartContext";
 
 function Cart(){
@@ -32,7 +30,8 @@ function Cart(){
                         fetchProduct.map((product) => (
                         <Card
                             key={product.bookId}
-                            title={product.bookName}
+                            bookId={product.bookId}
+                            bookName={product.bookName}
                             price={product.price}
                             img={product.img}
                             descrption={product.descrption}

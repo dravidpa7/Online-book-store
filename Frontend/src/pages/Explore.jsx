@@ -3,14 +3,11 @@ import bookImg from "../assets/Book.png";
 import Card from "../components/Card";
 import Footer from "../components/Footer";
 import useFetchAllData from "../customHook/useFetchAllData";
-import { useCart } from "../context/CartContext";
 
 function Explore() {
   const _END_POINT = import.meta.env.VITE_URL
   const fetchProduct = useFetchAllData(_END_POINT);
-
-  const {addToCart} = useCart()
-  // console.log("🚀 ~ Explore ~ cart:", cartData)
+  console.log("🚀 ~ Explore ~ fetchProduct:", fetchProduct)
 
   return (
     <>
@@ -33,14 +30,14 @@ function Explore() {
             fetchProduct.map((product) => (
               <Card
                 key={product.bookId}
-                title={product.bookName}
+                bookId={product.bookId}
+                bookName={product.bookName}
                 price={product.price}
                 img={product.filePath}
                 descrption={product.descrption}
                 access={true}
                 buttonName=" Add to cart"
                 condition={true}
-                setCart={addToCart}
               />
             ))
           )}
