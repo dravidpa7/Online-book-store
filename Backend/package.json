@@ -10,10 +10,14 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
+    "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
+    "multer": "^2.1.1",
     "mysql2": "^3.19.0",
+    "mysql3": "^0.7.5",
     "nodemon": "^3.1.14",
-    "sequelize": "^6.37.8"
+    "sequelize": "^6.37.8",
+    "uuid": "^13.0.0"
   }
 }

@@ -1,0 +1,46 @@
+import Herosection from "../components/HeroSection";
+import NavBar from "../components/Navbar";
+import Card from "../components/Card";
+import sectionImg from "../assets/about.png";
+import Footer from "../components/Footer";
+import AboutSection from "../components/AboutSection";
+import useFetchAllData from "../customHook/useFetchAllData";
+
+function Home() {
+  // const _END_POINT = '/user/products'
+  const _END_POINT = import.meta.env.VITE_URL
+  const fetchProduct = useFetchAllData(_END_POINT);
+
+  return (
+    <>
+      <NavBar />
+      <Herosection />
+      <div className="section">
+        <h1 className="text-center my-5">Best Seller Books</h1>
+
+        <div className="row d-flex justify-content-center gap-4">
+          {fetchProduct.length === 0 ? (
+            <p>Loading Products...</p>
+          ) : (
+            fetchProduct.map((product) => (
+              <Card
+                key={product.bookId}
+                title={product.bookName}
+                img={product.filePath}
+                descrption={product.descrption}
+                access={false}
+                buttonName=" Add to cart"
+                condition={true}
+              />
+            ))
+          )}
+        </div>
+      </div>
+      <AboutSection img={sectionImg} />
+
+      <Footer />
+    </>
+  );
+}
+
+export default Home;
