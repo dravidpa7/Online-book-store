@@ -14,7 +14,6 @@ function SellBook(){
             file:"",
             stock:""
         });
-    console.log("🚀 ~ SellBook ~ bookDetail:", bookDetail)
 
     const _END_POINT = import.meta.env.VITE_URL
     const fetchProduct = useFetchAllData(_END_POINT);
@@ -33,7 +32,7 @@ function SellBook(){
 
         axios.post(import.meta.env.VITE_ADD_BOOK,handlePost)
                 .then(()=>{
-                    
+
                 })
                 .catch((err) => {
                     console.error("Error creating post",err.message);
