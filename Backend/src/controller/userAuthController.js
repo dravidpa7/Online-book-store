@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from 'uuid';
-import UserData from '../model/UserData.js';
+import {UserData} from '../model/Association.js';
 
 export const userSignUp = async(req,res)=>{
     try {

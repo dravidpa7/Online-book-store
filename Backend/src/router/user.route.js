@@ -1,6 +1,9 @@
 import express from "express";
 import { userSignUp, userLogin, userLogout } from "../controller/userAuthController.js";
 import { getProductDetails } from "../controller/getProducts.js";
+import { cartItems, createCart } from "../controller/handleCart.js";
+import { orderCreation, orderStatus } from "../controller/handleOrder.js";
+import { getdata } from "../controller/fetchall.js";
 
 const userRoutes = express.Router();
 
@@ -10,5 +13,11 @@ userRoutes.post('/logout',userLogout);
 
 userRoutes.get('/products',getProductDetails);
 
+userRoutes.post('/cart',createCart);
+userRoutes.post('/cartitems',cartItems);
+userRoutes.post('/order',orderStatus);
+userRoutes.post('/orderCreate', orderCreation)
+
+userRoutes.get('/data',getdata)
 
 export default userRoutes

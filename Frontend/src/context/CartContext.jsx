@@ -1,11 +1,16 @@
 import { createContext, useContext } from "react";
 import { useState } from "react";
+import { toast } from 'react-toastify';
 
 const CartContext = createContext();
 
 export const CartProvider = ({children})=>{
     const [cart,setCart] = useState([])    
+    const notify = () => toast.success("Added to cart");
+    const notifyRemove = () => toast.error("Removed from cart");
+
     const addToCart = (product) => {
+        notify()
         setCart((prevCart) => {
             const updatedCart = [...prevCart, product];
             return updatedCart;
@@ -15,6 +20,7 @@ export const CartProvider = ({children})=>{
     const removeCart = (product) => {  
         
         function update(){
+            notifyRemove()
             return cart.filter( p => p.bookId != product.bookId)
         }
         setCart(()=>update())
