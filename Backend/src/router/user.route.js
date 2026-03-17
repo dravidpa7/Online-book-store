@@ -3,7 +3,7 @@ import { userSignUp, userLogin, userLogout } from "../controller/userAuthControl
 import { getProductDetails } from "../controller/getProducts.js";
 import { cartItems, createCart } from "../controller/handleCart.js";
 import { orderCreation, orderStatus } from "../controller/handleOrder.js";
-import { getdata } from "../controller/fetchall.js";
+import { getdata } from "../controller/fetchAll.js";
 
 const userRoutes = express.Router();
 
@@ -15,8 +15,8 @@ userRoutes.get('/products',getProductDetails);
 
 userRoutes.post('/cart',createCart);
 userRoutes.post('/cartitems',cartItems);
+userRoutes.post('/ordercreate', orderCreation);
 userRoutes.post('/order',orderStatus);
-userRoutes.post('/orderCreate', orderCreation)
 
 userRoutes.get('/data',getdata)
 

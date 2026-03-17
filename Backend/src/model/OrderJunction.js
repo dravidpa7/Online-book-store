@@ -4,12 +4,12 @@ import dbConfiq from "../confiq/dbConfig.js";
 const orderJunction = dbConfiq.define(
     'Order-Junction',
     {
-        OrderId: {
+        orderId: {
             type: DataTypes.STRING,
             primaryKey:true,
             allowNull:false
         },
-        cartId: {
+        userId: {
             type: DataTypes.STRING,
             allowNull:false
         },

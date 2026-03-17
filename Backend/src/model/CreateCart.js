@@ -6,7 +6,8 @@ const cartData = dbConfiq.define(
     {
         userId: {
             type: DataTypes.STRING,
-            allowNull:false
+            allowNull:false,
+            unique:true
         },
 
         cartId: {

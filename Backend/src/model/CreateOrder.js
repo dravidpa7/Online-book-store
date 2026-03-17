@@ -10,7 +10,7 @@ const orderData = dbConfiq.define(
             allowNull:false
         },
 
-        OrderId:{
+        orderId:{
             type: DataTypes.STRING,
             allowNull:false
         },

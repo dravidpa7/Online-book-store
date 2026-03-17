@@ -6,11 +6,11 @@ import {orderJunction} from '../model/Association.js';
 export const orderCreation = async (req,res) => {
     try {
 
-        const cartId = req.body.cartId
+        const userId = req.body.userId
 
         const userOrder = await orderJunction.create({
-            OrderId: uuidv4(),
-            cartId
+            orderId: uuidv4(),
+            userId
         })
 
         res.status(200).send(userOrder)
@@ -26,8 +26,8 @@ export const orderCreation = async (req,res) => {
 export const orderStatus = async(req,res)=>{
     try {
 
-        let totalCost;
-        const { OrderId, cartId} = req.body
+        let totalCost=0;
+        const { orderId, cartId} = req.body
 
         const storedData = await addingCartItems.findAll(
             {
@@ -36,11 +36,11 @@ export const orderStatus = async(req,res)=>{
                 }
             }
         )
-
+        
         async function orderCreation(element){
             await orderData.create({
                 orderItemsId:uuidv4(),
-                OrderId,
+                orderId,
                 bookId:element.bookId,
                 bookName:element.bookName,
                 price:element.price
@@ -48,16 +48,22 @@ export const orderStatus = async(req,res)=>{
         }
         
         storedData.forEach(element => {
-            orderCreation(element);
-            
-            totalCost= typeof Number(element.price) === 'number' ? totalCost + element.price : 0 ; 
-            console.log("Total Cost inner : ", totalCost);
+            orderCreation(element)
+            totalCost = totalCost + element.price;
 
         });
 
-        console.log("Total Cost : ", totalCost);
+        const deleteCart = await addingCartItems.destroy(
+            {
+                where:{
+                    cartId
+                }
+            }
+        )
 
-        res.send(cartId);
+        console.log("Total Cost : ", deleteCart);
+
+        res.send(totalCost);
         
     } catch (error) {
         return res.json({

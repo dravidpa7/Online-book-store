@@ -20,14 +20,13 @@ addingCartItems.belongsTo(cartData,{
     foreignKey:'cartId'
 })
 
-
-cartData.hasOne(orderJunction,{
-    foreignKey:'cartId'
-})
-orderJunction.belongsTo(cartData,{
-    foreignKey:'cartId'
+UserData.hasMany(orderJunction,{
+    foreignKey:'userId'
 })
 
+orderJunction.belongsTo(UserData,{
+    foreignKey:'userId'
+})
 
 orderJunction.hasMany(orderData,{
     foreignKey:'orderId'
