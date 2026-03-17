@@ -14,23 +14,29 @@ function SellBook(){
             file:"",
             stock:""
         });
+    
+    const [selectedFile, setSelectedFile] = useState(null);
+
+    const handleFileChange = (event) => {
+        setSelectedFile(event.target.files[0]);
+    };
 
     const _END_POINT = import.meta.env.VITE_URL
     const fetchProduct = useFetchAllData(_END_POINT);
+
+    const formData = new FormData();
+    formData.append("bookName", bookDetail.bookName );
+    formData.append("category", bookDetail.category );
+    formData.append("price", bookDetail.price );
+    formData.append("descrption", bookDetail.descrption );
+    formData.append("file", selectedFile);
+    formData.append("stock", bookDetail.stock );
+
     
-    function handleSubmit(event){
-        event.preventDefault();
 
-        const handlePost = {
-            bookName:bookDetail.bookName,
-            category:bookDetail.category,
-            price:bookDetail.price,
-            descrption:bookDetail.descrption,
-            file:bookDetail.file,
-            stock:bookDetail.stock
-        }
+    function handleSubmit(){
 
-        axios.post(import.meta.env.VITE_ADD_BOOK,handlePost)
+        axios.post(import.meta.env.VITE_ADD_BOOK,formData)
                 .then(()=>{
 
                 })
@@ -89,12 +95,12 @@ function SellBook(){
                                 id= {"descrption"}
                             />
 
-                            <Inputbox
-                                inputType = {"file"}
-                                intialValue = {bookDetail}
-                                setterFunction = {setBookDetail}
-                                id= {"file"}
-                                acceptType={"image/png, image/gif, image/jpeg"}
+                            <input
+                                type={"file"}
+                                id={"image"}
+                                accept={"image/*"}
+                                onChange={handleFileChange}
+                                required
                             />
 
                             <Inputbox

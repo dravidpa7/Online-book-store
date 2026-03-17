@@ -10,7 +10,7 @@ export const uploadFile = async (req, res, next) => {
                 price,
                 descrption,
                 stock} = req.body
-
+                
         let response = await service.uploadFile(req.file);
         let removedPath = response.url.split("/home/Dravid/CD/Project/Online-book-store/Backend/src").pop();
         let mergePath = `http://localhost:3000${removedPath}`
