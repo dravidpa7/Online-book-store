@@ -1,8 +1,10 @@
 import NavBar from "../components/Navbar"
 import bookOfTheDay from "../assets/HeroSectionImg.png"
+import PageNotFound from "../ErrorPage/PageNotFound"
 
 function Bookofday(){
-    return(
+    const userRole = localStorage.getItem('role')
+    return (userRole=='buyer')?(
         <>
             <NavBar/>
             <div className="row m-5">
@@ -18,7 +20,7 @@ function Bookofday(){
                 </div>  
             </div>
         </>
-    )
+    ):<PageNotFound/>
 }
 
 export default Bookofday

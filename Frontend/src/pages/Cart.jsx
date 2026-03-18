@@ -1,10 +1,12 @@
 import NavBar from "../components/Navbar"
 import Card from "../components/Card"
 import { useCart } from "../context/CartContext";
+import PageNotFound from "../ErrorPage/PageNotFound";
 
 function Cart(){
     const seletedProducts = useCart()
     const fetchProduct = seletedProducts.cart
+    console.log("🚀 ~ Cart ~ fetchProduct:", fetchProduct)
 
     let Shipping = 100
     let calculate = 0 
@@ -12,8 +14,9 @@ function Cart(){
         calculate = calculate + product.price
     })
     let Total = calculate + Shipping
+    const userRole = localStorage.getItem('role')
 
-    return(
+    return (userRole=='buyer')?(
         <>
             <NavBar/>
             <div className="mx-5 my-3">
@@ -74,7 +77,6 @@ function Cart(){
                 </div>
             </div>
         </>
-    )
+    ):<PageNotFound/>
 }
-
 export default Cart
