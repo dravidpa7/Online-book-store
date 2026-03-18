@@ -2,6 +2,8 @@ import logo from "../assets/HeroSectionImg.png";
 import { Link } from "react-router-dom";
 
 function Herosection() {
+
+  const ACCESS_TOKEN = localStorage.getItem('Token')
   return (
     <>
       <div className="row d-flex justify-content-center align-content-center flex-wrap my-5">
@@ -11,11 +13,14 @@ function Herosection() {
             <span className="text-primary">for the best prices</span>
           </p>
 
-          <Link to='/auth'>
-            <button className="text-white bg-primary btn my-3 display-4">
-                Get Started
-            </button>
-          </Link>
+          {
+            !ACCESS_TOKEN?
+            <Link to='/auth'>
+              <button className="text-white bg-primary btn my-3 display-4">
+                  Get Started
+              </button>
+            </Link>:''
+          }
         </div>
 
         <div className="col d-flex justify-content-center align-content-center col-5">

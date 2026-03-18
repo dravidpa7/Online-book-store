@@ -25,10 +25,11 @@ function Home() {
             fetchProduct.map((product) => (
               <Card
                 key={product.bookId}
-                title={product.bookName}
-                img={product.filePath}
+                bookName={product.bookName}
+                price={product.price}
+                img={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                 descrption={product.descrption}
-                access={false}
+                access={true}
                 buttonName=" Add to cart"
                 condition={true}
               />

@@ -51,7 +51,7 @@ function SignUp({
             />
 
           <Inputbox
-              inputType = {"text"}
+              inputType = {"password"}
               placeHolder = {"Enter your password"}
               intialValue = {userDetail}
               setterFunction = {setUserDetail}
@@ -65,7 +65,7 @@ function SignUp({
 
 
           <Inputbox
-              inputType = {"text"}
+              inputType = {"password"}
               placeHolder = {"Re Enter your password"}
               intialValue = {userDetail}
               setterFunction = {setUserDetail}
