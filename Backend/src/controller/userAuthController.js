@@ -10,8 +10,7 @@ export const userSignUp = async(req,res)=>{
     try {
         const {name,mail,role,password,active=true} = req.body
         const hashedPassword = await bcrypt.hash(password,10)
-        const user = await UserData.create(
-            {
+        const user = await UserData.create({
                 userId: uuidv4(),
                 name,
                 mail,
@@ -20,7 +19,6 @@ export const userSignUp = async(req,res)=>{
                 active,
             }
         )
-        console.log("🚀 ~ userSignUp ~ user:", user)
 
         await cartData.create({
             cartId: uuidv4(),

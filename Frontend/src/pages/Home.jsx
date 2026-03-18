@@ -7,8 +7,7 @@ import AboutSection from "../components/AboutSection";
 import useFetchAllData from "../customHook/useFetchAllData";
 
 function Home() {
-  // const _END_POINT = '/user/products'
-  const _END_POINT = import.meta.env.VITE_URL
+  const _END_POINT = '/user/products'
   const fetchProduct = useFetchAllData(_END_POINT);
 
   return (
@@ -27,7 +26,7 @@ function Home() {
                 key={product.bookId}
                 bookName={product.bookName}
                 price={product.price}
-                img={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
+                filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                 descrption={product.descrption}
                 access={true}
                 buttonName=" Add to cart"

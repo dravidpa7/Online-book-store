@@ -16,7 +16,6 @@ function  Auth(){
         password:"",
         rePassword:"",
     });
-    console.log("🚀 ~ Auth ~ userDetail:", userDetail)
 
     const [visible, setterVisible] = useState({
         name:false,

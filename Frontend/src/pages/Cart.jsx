@@ -1,13 +1,11 @@
 import NavBar from "../components/Navbar"
 import Card from "../components/Card"
-import { useCart } from "../context/CartContext";
 import PageNotFound from "../ErrorPage/PageNotFound";
+import useFetchAllData from "../customHook/useFetchAllData";
 
 function Cart(){
-    const seletedProducts = useCart()
-    const fetchProduct = seletedProducts.cart
-    console.log("🚀 ~ Cart ~ fetchProduct:", fetchProduct)
-
+    const _END_POINT = '/user/cart'
+    const fetchProduct = useFetchAllData(_END_POINT);
     let Shipping = 100
     let calculate = 0 
     fetchProduct.map((product)=>{

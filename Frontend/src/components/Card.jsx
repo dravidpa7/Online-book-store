@@ -1,36 +1,48 @@
-import { useCart } from "../context/CartContext";
-// import axios from 'axios';
-// import { toast } from 'react-toastify';
+// import { useCart } from "../context/CartContext";
+import axios from 'axios';
+import { toast } from 'react-toastify';
 
 function Card({ 
                 bookId,
                 bookName,
                 price,
-                img,
+                filePath,
                 descrption,
                 access,
                 buttonName,
                 condition,
               }) {
   
-  const {addToCart,removeCart} = useCart()
-      // const notify = () => toast.success("Added to cart");
-      // const notifyRemove = () => toast.error("Removed from cart");
+      const notify = () => toast.success("Added to cart");
+      const notifyRemove = () => toast.error("Removed from cart");
+      const ACCESS_TOKEN = localStorage.getItem('Token')
 
-  // function addToCart(){
-  //   notify()
-  //   axios.post('')
-  // }
 
-  // function removeCart(){
-  //   notifyRemove()
-  // }
+      function addToCart(data){
+        notify()
+        axios.post('http://localhost:3000/api/v1/user/cart',data,{
+          headers:{
+            Authorization:ACCESS_TOKEN
+          }
+        })
+          .then((resposne)=>{
+            console.log(resposne);
+          })
+          .catch((err)=>{
+            console.log(err)
+          })
+
+      }
+
+      function removeCart(){
+        notifyRemove()
+      }
   
   return (
     <>
       <div className="card " style={{ width: "15rem" }}>
         <img
-          src={img}
+          src={filePath}
           className="my-2 mx-1 rounded-3"
           alt="..."
           height={200}
@@ -44,13 +56,13 @@ function Card({
               access?(
                 condition?(
                   <button className="btn btn-primary"
-                    onClick={()=>addToCart({bookId,bookName,price,img,descrption})}
+                    onClick={()=>addToCart({bookId,bookName,price,filePath,descrption,count:1})}
                   >
                     <i className="bi bi-cart" /> {buttonName}
                   </button>
                 ):(
                   <button className="btn btn-danger"
-                  onClick={()=>removeCart({bookId,bookName,price,img,descrption})}
+                  onClick={()=>removeCart({bookId,bookName,price,filePath,descrption})}
                   >
                     <i className="bi bi-trash3" /> {buttonName}
                   </button>
