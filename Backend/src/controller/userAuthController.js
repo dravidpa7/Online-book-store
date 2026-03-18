@@ -1,20 +1,34 @@
 import { v4 as uuidv4 } from 'uuid';
 import {UserData} from '../model/Association.js';
+import {cartData} from '../model/Association.js';
+import bcrypt from 'bcrypt'
+import jwt from 'jsonwebtoken'
+
+const SECRATE_KEY= process.env.SECRATE_KEY
 
 export const userSignUp = async(req,res)=>{
     try {
         const {name,mail,role,password,active=true} = req.body
+        const hashedPassword = await bcrypt.hash(password,10)
         const user = await UserData.create(
             {
                 userId: uuidv4(),
                 name,
                 mail,
                 role,
-                password,
+                password:hashedPassword,
                 active,
             }
         )
+        console.log("🚀 ~ userSignUp ~ user:", user)
+
+        await cartData.create({
+            cartId: uuidv4(),
+            userId: user.dataValues.userId
+        })
+        
         res.status(201).send(user);
+
     } catch (error) {
         return res.json({
             status : "error",
@@ -40,10 +54,19 @@ export const userLogin = async(req,res)=>{
             })
         }
 
-        if (currentUser.password == password && currentUser.mail == mail) {
+        if (bcrypt.compare(password,currentUser.password)) {
             currentUser.active = true
             await currentUser.save();
-            return res.send(currentUser).status(200)
+            
+            const token = jwt.sign({
+                userId : currentUser.userId,
+                userRole : currentUser.role
+            }, SECRATE_KEY)
+            const text = currentUser.role.toLowerCase()
+            return res.json({
+                token,
+                role: text
+            }).status(200)
         }
 
         res.status(401).send("wrong password or email")

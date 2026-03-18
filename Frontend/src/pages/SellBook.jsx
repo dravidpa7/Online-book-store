@@ -4,6 +4,7 @@ import { useState } from "react";
 import axios from "axios";
 import useFetchAllData from "../customHook/useFetchAllData";
 import Card from "../components/Card";
+import PageNotFound from "../ErrorPage/PageNotFound";
 
 function SellBook(){
     const [bookDetail, setBookDetail] = useState({
@@ -14,7 +15,7 @@ function SellBook(){
             file:"",
             stock:""
         });
-    
+    const userRole = localStorage.getItem('role')
     const [selectedFile, setSelectedFile] = useState(null);
 
     const handleFileChange = (event) => {
@@ -45,7 +46,7 @@ function SellBook(){
                 });
     }
     
-    return(
+    return (userRole == 'seller')?(
         <>
             <NavBar/>
             <header className="m-3">
@@ -120,24 +121,24 @@ function SellBook(){
             </div>
 
             <div className="row d-flex justify-content-center gap-4 my-5">
-          {fetchProduct.length === 0 ? (
-            <p>Loading Products...</p>
-          ) : (
-            fetchProduct.map((product) => (
-              <Card
-                key={product.bookId}
-                bookId={product.bookId}
-                bookName={product.bookName}
-                price={product.price}
-                img={product.filePath}
-                descrption={product.descrption}
-                access={false}                
-              />
-            ))
-          )}
+            {fetchProduct.length === 0 ? (
+                <p>Loading Products...</p>
+            ) : (
+                fetchProduct.map((product) => (
+                <Card
+                    key={product.bookId}
+                    bookId={product.bookId}
+                    bookName={product.bookName}
+                    price={product.price}
+                    img={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
+                    descrption={product.descrption}
+                    access={false}                
+                />
+                ))
+            )}
         </div>
         </>
-    )
+    ):<PageNotFound></PageNotFound>
 }
 
 export default SellBook

@@ -1,4 +1,6 @@
 import { useCart } from "../context/CartContext";
+// import axios from 'axios';
+// import { toast } from 'react-toastify';
 
 function Card({ 
                 bookId,
@@ -12,6 +14,17 @@ function Card({
               }) {
   
   const {addToCart,removeCart} = useCart()
+      // const notify = () => toast.success("Added to cart");
+      // const notifyRemove = () => toast.error("Removed from cart");
+
+  // function addToCart(){
+  //   notify()
+  //   axios.post('')
+  // }
+
+  // function removeCart(){
+  //   notifyRemove()
+  // }
   
   return (
     <>
@@ -31,13 +44,13 @@ function Card({
               access?(
                 condition?(
                   <button className="btn btn-primary"
-                    onClick={()=>addToCart({bookId,bookName,price,img,descrption,})}
+                    onClick={()=>addToCart({bookId,bookName,price,img,descrption})}
                   >
                     <i className="bi bi-cart" /> {buttonName}
                   </button>
                 ):(
                   <button className="btn btn-danger"
-                  onClick={()=>removeCart({bookId,bookName,price,img,descrption,})}
+                  onClick={()=>removeCart({bookId,bookName,price,img,descrption})}
                   >
                     <i className="bi bi-trash3" /> {buttonName}
                   </button>
