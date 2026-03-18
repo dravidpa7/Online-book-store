@@ -8,6 +8,8 @@ import PageNotFound from './ErrorPage/PageNotFound';
 import SellBook from './pages/SellBook';
 import Personalization from './pages/Personalization';
 import {CartProvider} from './context/CartContext';
+import { ToastContainer } from 'react-toastify';
+
 
 function App() {
 
@@ -15,6 +17,7 @@ function App() {
     <>
       <BrowserRouter>
         <CartProvider>
+          <ToastContainer position="top-left" autoClose={1000}/>
           <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/auth" element={<Auth />} />

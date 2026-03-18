@@ -16,6 +16,7 @@ function  Auth(){
         password:"",
         rePassword:"",
     });
+    console.log("🚀 ~ Auth ~ userDetail:", userDetail)
 
     const [visible, setterVisible] = useState({
         name:false,
@@ -89,7 +90,10 @@ function  Auth(){
             }
             
             axios.post(import.meta.env.VITE_URL_LOGIN,loginData)
-                .then(()=>{
+                .then((response)=>{
+                    console.log(response.data);    
+                    localStorage.setItem('Token',response.data.token)  
+                    localStorage.setItem('role',response.data.role)              
                     navigate('/');
                 })
                 .catch((err) => {
