@@ -9,6 +9,7 @@ import useFetchAllData from "../customHook/useFetchAllData";
 function Home() {
   const _END_POINT = '/user/products'
   const fetchProduct = useFetchAllData(_END_POINT);
+  console.log("🚀 ~ Home ~ fetchProduct:", fetchProduct)
 
   return (
     <>

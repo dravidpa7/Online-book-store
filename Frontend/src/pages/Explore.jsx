@@ -8,13 +8,6 @@ function Explore() {
   const _END_POINT = '/user/products'
   const fetchProduct = useFetchAllData(_END_POINT);
 
-  const userRole = localStorage.getItem('role')
-
-  let access = true
-
-  if(userRole=='seller'){
-      access = false
-  }
     
   return (
     <>
@@ -42,7 +35,7 @@ function Explore() {
                 price={product.price}
                 filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                 descrption={product.descrption}
-                access={access}
+                access={true}
                 buttonName=" Add to cart"
                 condition={true}
               />

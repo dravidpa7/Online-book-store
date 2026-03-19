@@ -10,6 +10,8 @@ export const uploadFile = async (req, res, next) => {
                 price,
                 descrption,
                 stock} = req.body
+        
+        const updatedBy = req.user.userId
 
         let response = await service.uploadFile(req.file);
         let removedPath = response.url.split("/home/Dravid/CD/Project/Online-book-store/Backend/src").pop();
@@ -22,7 +24,8 @@ export const uploadFile = async (req, res, next) => {
                 price,
                 descrption,
                 filePath: removedPath,
-                stock
+                stock,
+                updatedBy:updatedBy
             }
         )
         res.status(201).send(bookCreation);

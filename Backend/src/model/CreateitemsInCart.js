@@ -21,6 +21,10 @@ const addingCartItems = dbConfiq.define(
             type: DataTypes.STRING,
             allowNull:false
         },
+        filePath: {
+            type: DataTypes.STRING,
+            allowNull:false
+        },
         price: {
             type: DataTypes.FLOAT,
             allowNull:false

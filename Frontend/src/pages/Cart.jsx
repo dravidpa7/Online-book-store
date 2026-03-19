@@ -14,7 +14,7 @@ function Cart(){
     let Total = calculate + Shipping
     const userRole = localStorage.getItem('role')
 
-    return (userRole=='buyer')?(
+    return (userRole=='buyer' || userRole=='seller' || userRole =='admin' )?(
         <>
             <NavBar/>
             <div className="mx-5 my-3">
@@ -34,11 +34,12 @@ function Cart(){
                             bookId={product.bookId}
                             bookName={product.bookName}
                             price={product.price}
-                            img={product.img}
+                            filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                             descrption={product.descrption}
                             access={true}
                             buttonName=" Remove "
                             condition={false}
+                            count={product.count}
                         />
                         ))
                     )}

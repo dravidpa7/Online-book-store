@@ -32,6 +32,10 @@ const handleBooksData = dbConfiq.define(
         stock:{
             type:DataTypes.INTEGER,
             allowNull:false,
+        },
+        updatedBy:{
+            type:DataTypes.STRING,
+            allowNull:false,
         }
     }
 )

@@ -4,6 +4,7 @@ import app from "./server.js";
 import dbConfiq from "./confiq/dbConfig.js";
 import userRoutes from "./router/user.route.js";
 import adminRoutes from "./router/admin.route.js";
+import sellerRoutes from "./router/seller.route.js";
 import cors from 'cors'
 
 app.use(express.json());
@@ -12,7 +13,8 @@ app.use(cors())
 
 // Routes
 app.use('/api/v1/user',userRoutes);
-app.use('/api/v1/admin',adminRoutes)
+app.use('/api/v1/admin',adminRoutes);
+app.use('/api/v1/seller',sellerRoutes);
 
 // Connections
 app.listen(process.env.PORT, async () => {

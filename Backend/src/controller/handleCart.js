@@ -1,7 +1,5 @@
 import { v4 as uuidv4 } from 'uuid';
-// import {cartData} from '../model/Association.js';
 import {addingCartItems, cartData} from '../model/Association.js';
-
 
 export const cartItems = async (req,res)=>{
     
@@ -9,6 +7,7 @@ export const cartItems = async (req,res)=>{
         const {
                 bookId,
                 bookName,
+                filePath,
                 price,
                 count    } = req.body
 
@@ -21,15 +20,36 @@ export const cartItems = async (req,res)=>{
             raw:true
         })
         
-        const respose = await addingCartItems.create({
-            cartItemId: uuidv4(),
-            cartId :userCart.cartId,
-            bookId,
-            bookName,
-            price,
-            count
+        const countBook = await addingCartItems.count({
+            where:{
+                cartId:userCart.cartId,
+                bookId: bookId
+            }
         })
-        res.status(200).send(respose)
+        
+        if(countBook==0){
+            const respose = await addingCartItems.create({
+                cartItemId: uuidv4(),
+                cartId :userCart.cartId,
+                bookId,
+                bookName,
+                filePath,
+                price,
+                count
+            })
+            res.status(200).send(respose)
+        }
+        else{
+            const response = await addingCartItems.findOne({
+                where:{
+                    bookId:bookId
+                }
+            })
+
+            await response.increment('count');
+
+            res.status(200).send(response)
+        }
 
     } catch (error) {
         return res.json({
@@ -58,6 +78,36 @@ export const getCartItems = async (req,res) => {
 
         res.send(response)
         
+    } catch (error) {
+        return res.json({
+            status : "error",
+            message : error.message
+        })
+    }    
+}
+
+export const removeCartItems = async (req,res) => {
+    try {
+
+        const userId = req.user.userId
+        const productId = req.params.id
+
+        const userCart = await cartData.findOne({
+            where:{
+                userId:userId
+            },
+            raw:true
+        })
+        
+        const response = await addingCartItems.destroy({
+            where:{
+                cartId: userCart.cartId,
+                bookId: productId
+            }
+        })
+
+        res.send(response)
+
     } catch (error) {
         return res.json({
             status : "error",

@@ -52,10 +52,12 @@ export const userLogin = async(req,res)=>{
             })
         }
 
-        if (bcrypt.compare(password,currentUser.password)) {
-            currentUser.active = true
-            await currentUser.save();
-            
+        const isCorrectPassword = await bcrypt.compare(password,currentUser.password)
+
+       
+        
+
+        if (isCorrectPassword) {
             const token = jwt.sign({
                 userId : currentUser.userId,
                 userRole : currentUser.role

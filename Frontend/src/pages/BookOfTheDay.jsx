@@ -4,7 +4,7 @@ import PageNotFound from "../ErrorPage/PageNotFound"
 
 function Bookofday(){
     const userRole = localStorage.getItem('role')
-    return (userRole=='buyer')?(
+    return (userRole=='buyer' || userRole == 'seller')?(
         <>
             <NavBar/>
             <div className="row m-5">

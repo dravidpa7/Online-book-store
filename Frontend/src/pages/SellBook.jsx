@@ -22,8 +22,9 @@ function SellBook(){
         setSelectedFile(event.target.files[0]);
     };
 
-    const _END_POINT = import.meta.env.VITE_URL
+    const _END_POINT = '/user/products'
     const fetchProduct = useFetchAllData(_END_POINT);
+    console.log("🚀 ~ SellBook ~ fetchProduct:", fetchProduct)
 
     const formData = new FormData();
     formData.append("bookName", bookDetail.bookName );
@@ -127,12 +128,13 @@ function SellBook(){
                 fetchProduct.map((product) => (
                 <Card
                     key={product.bookId}
-                    bookId={product.bookId}
                     bookName={product.bookName}
                     price={product.price}
-                    img={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
+                    filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                     descrption={product.descrption}
-                    access={false}                
+                    access={true}
+                    buttonName=" Add to cart"
+                    condition={true}
                 />
                 ))
             )}
