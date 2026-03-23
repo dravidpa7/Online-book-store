@@ -2,42 +2,31 @@ import { v4 as uuidv4 } from 'uuid';
 import {addingCartItems} from "../model/Association.js"
 import {orderData} from '../model/Association.js';
 import {orderJunction} from '../model/Association.js';
+import {cartData} from '../model/Association.js';
 
-// export const orderCreation = async (req,res) => {
-//     try {
-
-//         const {userId} = req.user
-
-//         const userOrder = await orderJunction.create({
-//             orderId: uuidv4(),
-//             userId
-//         })
-
-//         res.status(200).send(userOrder)
-        
-//     } catch (error) {
-//         return res.json({
-//             status:401,
-//             message : error.message        
-//         })
-//     }
-// }
 
 export const orderStatus = async(req,res)=>{
     try {
         let totalCost=0;
         
-        const { cartId, userId} = req.body
-        
+        const userId = req.user.userId
+
+        const userCart = await cartData.findOne({
+            where:{
+                userId:userId
+            },
+            raw:true
+        })
+         
         const userOrder = await orderJunction.create({
             orderId: uuidv4(),
-            userId
+            userId: userId
         })
         
         const storedData = await addingCartItems.findAll(
             {
                 where:{
-                    cartId
+                    cartId: userCart.cartId
                 }
             }
         )
@@ -61,7 +50,7 @@ export const orderStatus = async(req,res)=>{
         const deleteCart = await addingCartItems.destroy(
             {
                 where:{
-                    cartId
+                    cartId: userCart.cartId
                 }
             }
         )

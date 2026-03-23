@@ -3,7 +3,7 @@ import PageNotFound from "../ErrorPage/PageNotFound"
 
 function Personalization(){
     const userRole = localStorage.getItem('role')
-    return (userRole=='buyer')?(
+    return (userRole=='buyer'|| userRole=='seller')?(
         <>
             <NavBar/>
             <h1>Personalization</h1>

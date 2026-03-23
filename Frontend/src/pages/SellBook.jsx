@@ -22,7 +22,7 @@ function SellBook(){
         setSelectedFile(event.target.files[0]);
     };
 
-    const _END_POINT = import.meta.env.VITE_URL
+    const _END_POINT = '/user/products'
     const fetchProduct = useFetchAllData(_END_POINT);
 
     const formData = new FormData();
@@ -37,9 +37,14 @@ function SellBook(){
 
     function handleSubmit(){
 
-        axios.post(import.meta.env.VITE_ADD_BOOK,formData)
-                .then(()=>{
-
+        axios.post(import.meta.env.VITE_ADD_BOOK,formData,{
+            headers:{
+            Authorization:localStorage.getItem('Token')
+        }
+        })
+                .then((response)=>{
+                    console.log(response);
+                    
                 })
                 .catch((err) => {
                     console.error("Error creating post",err.message);
@@ -127,12 +132,13 @@ function SellBook(){
                 fetchProduct.map((product) => (
                 <Card
                     key={product.bookId}
-                    bookId={product.bookId}
                     bookName={product.bookName}
                     price={product.price}
-                    img={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
+                    filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                     descrption={product.descrption}
-                    access={false}                
+                    access={false}
+                    buttonName=" Add to cart"
+                    condition={true}
                 />
                 ))
             )}

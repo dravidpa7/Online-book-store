@@ -4,13 +4,10 @@ import { useNavigate } from 'react-router-dom';
 function NavBar(){
     
     const userRole = localStorage.getItem('role')
-
+    const ACCESS_TOKEN = localStorage.getItem('Token')
     let SELLER_ACCESS = false
-    let BUYER_ACCESS = false
+    let BUYER_ACCESS = true
 
-    if(userRole=='buyer'){
-        BUYER_ACCESS = true
-    }
 
     if(userRole=='seller'){
         SELLER_ACCESS = true
@@ -20,8 +17,9 @@ function NavBar(){
     function removeToken(){
         localStorage.removeItem('Token')
         localStorage.removeItem('role')
-        location.reload()
         navigate('/')
+        location.reload()
+        
     }
      
     return (
@@ -37,7 +35,7 @@ function NavBar(){
                             <Link to="/" className="nav-link active">Home</Link>
                         </li>
                         {
-                            BUYER_ACCESS?<li className="nav-item  mx-lg-4">
+                            ACCESS_TOKEN?<li className="nav-item  mx-lg-4">
                             <Link to="/bookofday" className="nav-link">Book of the Day</Link>
                             </li>:''
                         }
@@ -45,7 +43,7 @@ function NavBar(){
                             <Link to="/explore" className="nav-link">Explore</Link>
                         </li>
                         {
-                            BUYER_ACCESS ?
+                            ACCESS_TOKEN ?
                             <li className="nav-item  mx-lg-4">
                             <Link  to="/personalization" className="nav-link" >Personalization</Link>
                             </li>:''
@@ -56,12 +54,12 @@ function NavBar(){
                             </li>:''    
                         }
                         {
-                            BUYER_ACCESS ?<li className="nav-item  mx-lg-4">
+                            ACCESS_TOKEN ?<li className="nav-item  mx-lg-4">
                             <Link to="/cart" className="nav-link"><i className="bi bi-cart"></i></Link>
                             </li>:''
                         }
                         {
-                            userRole ?<li className="nav-item  mx-lg-4">
+                            ACCESS_TOKEN ?<li className="nav-item  mx-lg-4">
                             <Link to='/' onClick={removeToken} className="nav-link"><i className="bi bi-box-arrow-right"></i></Link>
                             </li>:''
                         }

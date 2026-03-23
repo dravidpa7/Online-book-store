@@ -1,22 +1,23 @@
 import NavBar from "../components/Navbar"
 import Card from "../components/Card"
-import { useCart } from "../context/CartContext";
 import PageNotFound from "../ErrorPage/PageNotFound";
+import useFetchAllData from "../customHook/useFetchAllData";
 
 function Cart(){
-    const seletedProducts = useCart()
-    const fetchProduct = seletedProducts.cart
-    console.log("🚀 ~ Cart ~ fetchProduct:", fetchProduct)
+    const _END_POINT = '/user/cart'
+    const fetchProduct = useFetchAllData(_END_POINT);    
 
     let Shipping = 100
     let calculate = 0 
     fetchProduct.map((product)=>{
-        calculate = calculate + product.price
+        calculate = calculate + product.price * product.count
     })
     let Total = calculate + Shipping
     const userRole = localStorage.getItem('role')
 
-    return (userRole=='buyer')?(
+    
+
+    return (userRole=='buyer' || userRole=='seller' || userRole =='admin' )?(
         <>
             <NavBar/>
             <div className="mx-5 my-3">
@@ -36,11 +37,11 @@ function Cart(){
                             bookId={product.bookId}
                             bookName={product.bookName}
                             price={product.price}
-                            img={product.img}
+                            filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                             descrption={product.descrption}
-                            access={true}
+                            removeCartBtn = {true}
                             buttonName=" Remove "
-                            condition={false}
+                            count={product.count}
                         />
                         ))
                     )}

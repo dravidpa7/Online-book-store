@@ -5,18 +5,9 @@ import Footer from "../components/Footer";
 import useFetchAllData from "../customHook/useFetchAllData";
 
 function Explore() {
-  const _END_POINT = import.meta.env.VITE_URL
+  const _END_POINT = '/user/products'
   const fetchProduct = useFetchAllData(_END_POINT);
-  console.log("🚀 ~ Explore ~ fetchProduct:", fetchProduct)
-
-  const userRole = localStorage.getItem('role')
-  console.log("🚀 ~ Explore ~ userRole:", userRole)
-
-  let access = true
-
-  if(userRole=='seller'){
-      access = false
-  }
+    console.log("🚀 ~ Explore ~ fetchProduct:", fetchProduct)
     
   return (
     <>
@@ -42,11 +33,10 @@ function Explore() {
                 bookId={product.bookId}
                 bookName={product.bookName}
                 price={product.price}
-                img={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
+                filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                 descrption={product.descrption}
-                access={access}
-                buttonName=" Add to cart"
-                condition={true}
+                buttonName=" View details"
+                viweDetail={true}
               />
             ))
           )}
