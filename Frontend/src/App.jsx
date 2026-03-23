@@ -10,11 +10,15 @@ import Personalization from './pages/Personalization';
 import { ToastContainer } from 'react-toastify';
 
 function App() {
-
+  const userRole = localStorage.getItem('role')
+  let SELLER_ACCESS = false
+  if (userRole == 'seller'){
+    SELLER_ACCESS =true
+  }
   return (
     <>
       <BrowserRouter>
-          <ToastContainer position="top-left" autoClose={1000}/>
+          <ToastContainer position="top-right" autoClose={1000}/>
           <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/auth" element={<Auth />} />
@@ -22,7 +26,7 @@ function App() {
               <Route path="/explore" element={<Explore />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/personalization" element={<Personalization/>}/>
-              <Route path="/sellbook" element={<SellBook/>}/>
+              {SELLER_ACCESS && <Route path="/sellbook" element={<SellBook/>}/>}
               <Route path="*" element={<PageNotFound />} />
           </Routes>
       </BrowserRouter>

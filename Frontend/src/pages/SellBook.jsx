@@ -24,7 +24,6 @@ function SellBook(){
 
     const _END_POINT = '/user/products'
     const fetchProduct = useFetchAllData(_END_POINT);
-    console.log("🚀 ~ SellBook ~ fetchProduct:", fetchProduct)
 
     const formData = new FormData();
     formData.append("bookName", bookDetail.bookName );
@@ -38,9 +37,14 @@ function SellBook(){
 
     function handleSubmit(){
 
-        axios.post(import.meta.env.VITE_ADD_BOOK,formData)
-                .then(()=>{
-
+        axios.post(import.meta.env.VITE_ADD_BOOK,formData,{
+            headers:{
+            Authorization:localStorage.getItem('Token')
+        }
+        })
+                .then((response)=>{
+                    console.log(response);
+                    
                 })
                 .catch((err) => {
                     console.error("Error creating post",err.message);
@@ -132,7 +136,7 @@ function SellBook(){
                     price={product.price}
                     filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                     descrption={product.descrption}
-                    access={true}
+                    access={false}
                     buttonName=" Add to cart"
                     condition={true}
                 />

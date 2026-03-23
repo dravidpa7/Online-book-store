@@ -6,8 +6,9 @@ import useFetchAllData from "../customHook/useFetchAllData";
 
 function Explore() {
   const _END_POINT = '/user/products'
-  const fetchProduct = useFetchAllData(_END_POINT);
-
+  const response = useFetchAllData(_END_POINT);
+  console.log("🚀 ~ Explore ~ response:", response)
+  const fetchProduct = response
     
   return (
     <>

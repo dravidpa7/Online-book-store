@@ -14,7 +14,7 @@ function Card({
               }) {
         
       const notify = () => toast.success("Added to cart");
-      const notifyRemove = () => toast.error("Removed from cart");
+      const notifyRemove = () => toast.success("Removed from cart");
       const ACCESS_TOKEN = localStorage.getItem('Token')
       
       function addToCart(data){
@@ -65,7 +65,7 @@ function Card({
         <div className="card-body">
           {price?(<h5 className="card-title fw-bold">${price}</h5>):('')}
           <p className="card-text fw-bold">{bookName}</p>
-          <p>count : {count}</p>
+          {count?<p>count : {count}</p>:''}
           <p>{descrption}</p>
             {
               access?(

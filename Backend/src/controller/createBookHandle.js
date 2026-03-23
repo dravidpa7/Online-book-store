@@ -2,7 +2,8 @@ import { v4 as uuidv4 } from 'uuid';
 import * as service from '../service/service.js';
 import handleBooksData from '../model/CreateBook.js';
 
-export const postBook = async (req,res) => {
+
+export const postBook = async (req, res) => {
     try {
         const {bookName,
                 category,
@@ -10,8 +11,7 @@ export const postBook = async (req,res) => {
                 descrption,
                 stock} = req.body
         
-        const updateBy = req.user.userId
-        
+        const updatedBy = req.user.userId
 
         let response = await service.uploadFile(req.file);
         let removedPath = response.url.split("/home/Dravid/CD/Project/Online-book-store/Backend/src").pop();
@@ -25,12 +25,12 @@ export const postBook = async (req,res) => {
                 descrption,
                 filePath: removedPath,
                 stock,
-                updatedBy:updateBy
+                updatedBy:updatedBy
             }
         )
         res.status(201).send(bookCreation);
 
     } catch (error) {
-        res.send({ errorName:error.name, errorMessage:error.message });   
+        res.send(error.message);   
     }
 }
