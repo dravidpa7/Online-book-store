@@ -1,6 +1,7 @@
 import { addingCartItems, cartData, orderData, orderJunction, UserData} from "../model/Association.js";
 
 export const getdata = async (req,res) => {
+    console.log("Get method 1");
     try{
         const response = await UserData.findAll({
             include:[{

@@ -62,6 +62,7 @@ export const cartItems = async (req,res)=>{
 
 export const getCartItems = async (req,res) => {
     try {
+
         const userId = req.user.userId
 
         const userCart = await cartData.findOne({
@@ -77,7 +78,7 @@ export const getCartItems = async (req,res) => {
             }
         })
 
-        res.send(response)
+        return res.send(response)
         
     } catch (error) {
         return res.json({

@@ -5,19 +5,22 @@ import { cartItems, getCartItems, removeCartItems } from "../controller/handleCa
 import {  orderStatus } from "../controller/handleOrder.js";
 import { getdata } from "../controller/fetchAll.js";
 import verifyToken from "../middleware/verifyToken.js";
+import { getSpecificProduct } from "../controller/getProducts.js";
 
 const userRoutes = express.Router();
 
 userRoutes.post('/signup',userSignUp);
 userRoutes.post('/login',userLogin);
 userRoutes.post('/logout',userLogout);
+userRoutes.get('/data',getdata)
 
 userRoutes.get('/products',verifyToken,getProductDetails);
-userRoutes.post('/cart',verifyToken,cartItems);
 userRoutes.get('/cart',verifyToken,getCartItems)
-userRoutes.post('/cart/:id',verifyToken,removeCartItems)
+userRoutes.post('/cart',verifyToken,cartItems);
+userRoutes.get('/:id',verifyToken,getSpecificProduct);
+
+userRoutes.delete('/cart/:id',verifyToken,removeCartItems);
 userRoutes.post('/order',verifyToken,orderStatus);
 
-userRoutes.get('/data',getdata)
 
 export default userRoutes

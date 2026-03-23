@@ -5,14 +5,17 @@ import useFetchAllData from "../customHook/useFetchAllData";
 
 function Cart(){
     const _END_POINT = '/user/cart'
-    const fetchProduct = useFetchAllData(_END_POINT);
+    const fetchProduct = useFetchAllData(_END_POINT);    
+
     let Shipping = 100
     let calculate = 0 
     fetchProduct.map((product)=>{
-        calculate = calculate + product.price
+        calculate = calculate + product.price * product.count
     })
     let Total = calculate + Shipping
     const userRole = localStorage.getItem('role')
+
+    
 
     return (userRole=='buyer' || userRole=='seller' || userRole =='admin' )?(
         <>
@@ -36,9 +39,8 @@ function Cart(){
                             price={product.price}
                             filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                             descrption={product.descrption}
-                            access={true}
+                            removeCartBtn = {true}
                             buttonName=" Remove "
-                            condition={false}
                             count={product.count}
                         />
                         ))

@@ -1,7 +1,7 @@
 import { DataTypes, UUID } from "sequelize";
-import dbConfiq from "../confiq/dbConfig.js";
+import dbConfig from "../confiq/dbConfig.js";
 
-const handleBooksData = dbConfiq.define(
+const handleBooksData = dbConfig.define(
     'Products',
     {
         bookId: {

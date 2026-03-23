@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 function Card({ 
@@ -7,38 +8,40 @@ function Card({
                 price,
                 filePath,
                 descrption,
-                access,
                 buttonName,
-                condition,
-                count
+                viweDetail,
+                removeCartBtn,
+                addToCartBtn,
+                count,
               }) {
         
       const notify = () => toast.success("Added to cart");
       const notifyRemove = () => toast.success("Removed from cart");
       const ACCESS_TOKEN = localStorage.getItem('Token')
+      const navigate = useNavigate();
       
       function addToCart(data){
         notify()
-        axios.post('http://localhost:3000/api/v1/user/cart',
-          data,
-          {
-          headers:{
-            Authorization:ACCESS_TOKEN
-          }
-        })
-          .then((resposne)=>{
-            console.log(resposne);
+        axios.post(`${import.meta.env.VITE_BASE_URL}/user/cart`,
+            data,
+            {
+            headers:{
+              Authorization:ACCESS_TOKEN
+            }
           })
-          .catch((err)=>{
-            console.log(err)
-          })
-      }
+            .then((resposne)=>{
+              console.log(resposne);
+            })
+            .catch((err)=>{
+              console.log(err)
+            })
+        }
 
       const removedPath = filePath.split('http://localhost:3000').pop()
 
       function removeCart(id){
         notifyRemove()
-        axios.post(`http://localhost:3000/api/v1/user/cart/${id.bookId}`,{},{
+        axios.delete(`http://localhost:3000/api/v1/user/cart/${id.bookId}`,{
           headers:{
             Authorization:ACCESS_TOKEN
           }
@@ -51,7 +54,11 @@ function Card({
             console.log(err)
           })
       }
-  
+      
+      function getProduct(bookId){
+        navigate(`/explore/${bookId}`)
+      }
+      
   return (
     <>
       <div className="card " style={{ width: "15rem" }}>
@@ -68,24 +75,29 @@ function Card({
           {count?<p>count : {count}</p>:''}
           <p>{descrption}</p>
             {
-              access?(
-                condition?(
-                  <button className="btn btn-primary"
-                    onClick={()=>addToCart({bookId,bookName,price,filePath:removedPath,descrption,count:1})}
-                  >
-                    <i className="bi bi-cart" /> {buttonName}
-                  </button>
-                ):(
-                  <button className="btn btn-danger"
+              addToCartBtn &&   
+                <button className="btn btn-primary"
+                  onClick={()=>addToCart({bookId,bookName,price,filePath:removedPath,descrption,count:1})}
+                >
+                  <i className="bi bi-cart" /> {buttonName}
+                </button>
+            }
+            {
+              removeCartBtn &&
+                <button className="btn btn-danger"
                   onClick={()=>removeCart({bookId})}
-                  >
-                    <i className="bi bi-trash3" /> {buttonName}
-                  </button>
-                )    
-              ):(" ")
+                >
+                  <i className="bi bi-trash3" /> {buttonName}
+                </button>
+            }
+            {
+              viweDetail && 
+              <button className="btn btn-primary"
+                  onClick={()=>getProduct(bookId)}
+                 > {buttonName}
+                </button>
             }
         </div>
-        <p>{condition}</p>
       </div>
     </>
   );

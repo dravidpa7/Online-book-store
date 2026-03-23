@@ -3,6 +3,7 @@ import Auth from './pages/Auth';
 import Home from './pages/Home';
 import Bookofday from './pages/BookOfTheDay';
 import Explore from './pages/Explore';
+import AddToCart from './pages/AddToCart';
 import Cart from './pages/Cart';
 import PageNotFound from './ErrorPage/PageNotFound';
 import SellBook from './pages/SellBook';
@@ -24,6 +25,7 @@ function App() {
               <Route path="/auth" element={<Auth />} />
               <Route path="/bookofday" element={<Bookofday />} />
               <Route path="/explore" element={<Explore />} />
+              <Route path="/explore/:id" element={<AddToCart />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/personalization" element={<Personalization/>}/>
               {SELLER_ACCESS && <Route path="/sellbook" element={<SellBook/>}/>}

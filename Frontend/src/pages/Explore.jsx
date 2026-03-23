@@ -6,9 +6,8 @@ import useFetchAllData from "../customHook/useFetchAllData";
 
 function Explore() {
   const _END_POINT = '/user/products'
-  const response = useFetchAllData(_END_POINT);
-  console.log("🚀 ~ Explore ~ response:", response)
-  const fetchProduct = response
+  const fetchProduct = useFetchAllData(_END_POINT);
+    console.log("🚀 ~ Explore ~ fetchProduct:", fetchProduct)
     
   return (
     <>
@@ -36,9 +35,8 @@ function Explore() {
                 price={product.price}
                 filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                 descrption={product.descrption}
-                access={true}
-                buttonName=" Add to cart"
-                condition={true}
+                buttonName=" View details"
+                viweDetail={true}
               />
             ))
           )}
