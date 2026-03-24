@@ -6,6 +6,19 @@ const notify = () => toast.success("Added to cart");
 const notifyRemove = () => toast.success("Removed from cart");
 const ACCESS_TOKEN = localStorage.getItem('Token')
 
+const filterfunction = (id,setProducts,products) =>{
+
+   function removeID(ele){
+    if(id.bookId == ele.bookId){
+      return false
+    }
+    return true
+   }
+
+   const result = products.filter(removeID)
+   setProducts(result)
+}
+
 function Card({ 
                 bookId,
                 bookName,
@@ -17,7 +30,10 @@ function Card({
                 removeCartBtn,
                 addToCartBtn,
                 count,
+                setProducts,
+                products
               }) {
+                
       const navigate = useNavigate();
       
       function addToCart(data){
@@ -41,6 +57,7 @@ function Card({
 
       function removeCart(id){
         notifyRemove()
+        filterfunction(id,setProducts,products)
         axios.delete(`http://localhost:3000/api/v1/user/cart/${id.bookId}`,{
           headers:{
             Authorization:ACCESS_TOKEN

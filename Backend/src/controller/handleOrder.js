@@ -93,3 +93,27 @@ export const orderStatus = async (req,res) => {
         })
     }
 }
+
+
+export const cancelOrder = async (req,res) => {
+    try {
+        const cancelOrderId = req.params.id
+
+        const response = await orderJunction.update({
+            status:"cancelled"
+        },{
+            where:{
+                orderId: cancelOrderId
+            }
+        }
+        )
+
+        res.send(response)
+        
+    } catch (error) {
+        return res.json({
+            status:401,
+            message : error.message
+        })
+    }
+}
