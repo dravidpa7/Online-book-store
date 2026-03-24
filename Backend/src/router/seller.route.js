@@ -1,5 +1,5 @@
 import express from "express";
-import { postBook } from "../controller/createBookHandle.js";
+import { postBook } from "../controller/sellerHandleProduct.js";
 import verifyToken from "../middleware/verifyToken.js";
 import * as FileMiddleWare from '../middleware/uploadFile.js'
 

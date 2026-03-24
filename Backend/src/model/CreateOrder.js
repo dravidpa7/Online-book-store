@@ -2,7 +2,7 @@ import { DataTypes } from "sequelize";
 import dbConfiq from "../confiq/dbConfig.js";
 
 const orderData = dbConfiq.define(
-    'Order',
+    'orderItems',
     {
         orderItemsId:{
             type: DataTypes.STRING,
@@ -28,7 +28,16 @@ const orderData = dbConfiq.define(
         price:{
             type: DataTypes.STRING,
             allowNull:false
-        }        
+        },    
+        filePath:{
+            type: DataTypes.STRING,
+            allowNull:false
+        },
+        count:{
+            type: DataTypes.INTEGER,
+            allowNull:false
+        }  
+        
     }
 )
 

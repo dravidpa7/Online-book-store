@@ -4,8 +4,7 @@ import {orderData} from '../model/Association.js';
 import {orderJunction} from '../model/Association.js';
 import {cartData} from '../model/Association.js';
 
-
-export const orderStatus = async(req,res)=>{
+export const order = async(req,res)=>{
     try {
         let totalCost=0;
         
@@ -20,14 +19,16 @@ export const orderStatus = async(req,res)=>{
          
         const userOrder = await orderJunction.create({
             orderId: uuidv4(),
-            userId: userId
+            userId: userId,
+            status:'pending'
         })
         
         const storedData = await addingCartItems.findAll(
             {
                 where:{
                     cartId: userCart.cartId
-                }
+                },
+                raw:true
             }
         )
         
@@ -37,7 +38,9 @@ export const orderStatus = async(req,res)=>{
                 orderId:userOrder.dataValues.orderId,
                 bookId:element.bookId,
                 bookName:element.bookName,
-                price:element.price
+                price:element.price,
+                filePath:element.filePath,
+                count:element.count
             })
         }
         
@@ -58,6 +61,54 @@ export const orderStatus = async(req,res)=>{
         console.log("Total Cost : ", deleteCart);
 
         res.send(totalCost);
+        
+    } catch (error) {
+        return res.json({
+            status:401,
+            message : error.message
+        })
+    }
+}
+
+export const orderStatus = async (req,res) => {
+    try {
+        const userId = req.user.userId
+
+        const findOrderId = await orderJunction.findAll({
+                where:{
+                    userId:userId
+                },
+                include:[{
+                    model:orderData,
+
+                }]
+            })         
+    
+        res.send(findOrderId)
+        
+    } catch (error) {
+        return res.json({
+            status:401,
+            message : error.message
+        })
+    }
+}
+
+
+export const cancelOrder = async (req,res) => {
+    try {
+        const cancelOrderId = req.params.id
+
+        const response = await orderJunction.update({
+            status:"cancelled"
+        },{
+            where:{
+                orderId: cancelOrderId
+            }
+        }
+        )
+
+        res.send(response)
         
     } catch (error) {
         return res.json({

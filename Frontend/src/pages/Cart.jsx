@@ -1,37 +1,75 @@
 import NavBar from "../components/Navbar"
 import Card from "../components/Card"
 import PageNotFound from "../ErrorPage/PageNotFound";
-import useFetchAllData from "../customHook/useFetchAllData";
+import { instance } from "../config/axios.config";
+import { toast } from "react-toastify";
+import axios from "axios";
+import { useEffect } from "react";
+import { useState } from "react";
+
+const notify = () => toast.success("Payment completed");
 
 function Cart(){
     const _END_POINT = '/user/cart'
-    const fetchProduct = useFetchAllData(_END_POINT);    
+
+    const ACCESS_TOKEN = localStorage.getItem('Token')
+    const [products, setProducts] = useState([]);
+    console.log("🚀 ~ Cart ~ products:", products)
+
+    async function fetchData() {
+        axios.get(import.meta.env.VITE_BASE_URL+_END_POINT,{
+                headers:{
+                    'Authorization':ACCESS_TOKEN
+                }
+            })
+            .then((response)=>{
+                setProducts(response.data);
+            })
+            .catch((err) => {
+                console.info("Error creating post",err.message);
+            });
+        }
+
+    useEffect(() => {  
+        fetchData()
+        }
+    , []);
 
     let Shipping = 100
     let calculate = 0 
-    fetchProduct.map((product)=>{
+    products.map((product)=>{
         calculate = calculate + product.price * product.count
     })
     let Total = calculate + Shipping
     const userRole = localStorage.getItem('role')
 
-    
+    function handlePay(){
+        instance.post('http://localhost:3000/api/v1/user/order')
+        .then((response)=>{
+            notify()
+            setProducts([])
+            console.log(response); 
+        })
+        .catch((err) => {
+            console.info("Error creating post",err.message);
+        });
+    }
 
     return (userRole=='buyer' || userRole=='seller' || userRole =='admin' )?(
         <>
             <NavBar/>
             <div className="mx-5 my-3">
                 <h3 className="fw-bold">Your cart</h3>
-                <p>{fetchProduct.length} items</p>
+                <p>{products.length} items</p>
             </div>
             <div className="row">
                 <div className="col-12 col-md-7">
                      <div className="row d-flex justify-content-center gap-4">
             
-                    {fetchProduct.length === 0 ? (
+                    {products.length === 0 ? (
                         <p className="p-5">Cart is Empty ...</p>
                     ) : (
-                        fetchProduct.map((product) => (
+                        products.map((product) => (
                         <Card
                             key={product.bookId}
                             bookId={product.bookId}
@@ -42,6 +80,8 @@ function Cart(){
                             removeCartBtn = {true}
                             buttonName=" Remove "
                             count={product.count}
+                            setProducts={setProducts}
+                            products={products}
                         />
                         ))
                     )}
@@ -71,7 +111,7 @@ function Cart(){
                                 <td className="fw-bold">$ {Total}</td>
                             </tr>
                             <tr>
-                                <td colSpan="2"><button className="btn btn-primary w-75 text-center">Pay</button></td> 
+                                <td colSpan="2"><button className="btn btn-primary w-75 text-center" onClick={handlePay} >Pay</button></td> 
                             </tr>
                         </tbody>
                     </table>

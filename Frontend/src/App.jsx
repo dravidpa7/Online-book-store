@@ -9,6 +9,8 @@ import PageNotFound from './ErrorPage/PageNotFound';
 import SellBook from './pages/SellBook';
 import Personalization from './pages/Personalization';
 import { ToastContainer } from 'react-toastify';
+import Orders from './pages/Order';
+import { OrderCancelled } from './ErrorPage/OrderCanelled';
 
 function App() {
   const userRole = localStorage.getItem('role')
@@ -28,6 +30,8 @@ function App() {
               <Route path="/explore/:id" element={<AddToCart />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/personalization" element={<Personalization/>}/>
+              <Route path='/order' element={<Orders/>}/>
+              <Route path='/order/:id' element={<OrderCancelled/>}/>
               {SELLER_ACCESS && <Route path="/sellbook" element={<SellBook/>}/>}
               <Route path="*" element={<PageNotFound />} />
           </Routes>

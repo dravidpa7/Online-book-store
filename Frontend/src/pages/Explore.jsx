@@ -2,13 +2,38 @@ import NavBar from "../components/Navbar";
 import bookImg from "../assets/Book.png";
 import Card from "../components/Card";
 import Footer from "../components/Footer";
-import useFetchAllData from "../customHook/useFetchAllData";
+import axios from "axios";
+import { useEffect } from "react";
+import { useState } from "react";
+
 
 function Explore() {
   const _END_POINT = '/user/products'
-  const fetchProduct = useFetchAllData(_END_POINT);
-    console.log("🚀 ~ Explore ~ fetchProduct:", fetchProduct)
-    
+  const ACCESS_TOKEN = localStorage.getItem('Token')
+  const [products, setProducts] = useState([]);
+  
+  async function fetchData() {
+    axios.get(import.meta.env.VITE_BASE_URL+_END_POINT,{
+            headers:{
+                'Authorization':ACCESS_TOKEN
+            }
+        })
+        .then((response)=>{
+            setProducts(response.data);
+        })
+        .catch((err) => {
+            console.info("Error creating post",err.message);
+        });
+
+      }
+
+  useEffect(() => {  
+      fetchData()
+    }
+  , []);
+
+  
+
   return (
     <>
       <div style={{ backgroundColor: "#E9D5FF" }}>
@@ -24,17 +49,17 @@ function Explore() {
       </div>
       <div className="section">
         <div className="row d-flex justify-content-center gap-4 my-5">
-          {fetchProduct.length === 0 ? (
+          {products.length === 0 ? (
             <p>Loading Products...</p>
           ) : (
-            fetchProduct.map((product) => (
+            products.map((product) => (
               <Card
                 key={product.bookId}
                 bookId={product.bookId}
                 bookName={product.bookName}
                 price={product.price}
                 filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
-                descrption={product.descrption}
+                descrption={product.descrption.substring(0, 40)+'...'}
                 buttonName=" View details"
                 viweDetail={true}
               />

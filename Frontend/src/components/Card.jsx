@@ -2,6 +2,23 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
+const notify = () => toast.success("Added to cart");
+const notifyRemove = () => toast.success("Removed from cart");
+const ACCESS_TOKEN = localStorage.getItem('Token')
+
+const filterfunction = (id,setProducts,products) =>{
+
+   function removeID(ele){
+    if(id.bookId == ele.bookId){
+      return false
+    }
+    return true
+   }
+
+   const result = products.filter(removeID)
+   setProducts(result)
+}
+
 function Card({ 
                 bookId,
                 bookName,
@@ -13,11 +30,10 @@ function Card({
                 removeCartBtn,
                 addToCartBtn,
                 count,
+                setProducts,
+                products
               }) {
-        
-      const notify = () => toast.success("Added to cart");
-      const notifyRemove = () => toast.success("Removed from cart");
-      const ACCESS_TOKEN = localStorage.getItem('Token')
+                
       const navigate = useNavigate();
       
       function addToCart(data){
@@ -41,6 +57,7 @@ function Card({
 
       function removeCart(id){
         notifyRemove()
+        filterfunction(id,setProducts,products)
         axios.delete(`http://localhost:3000/api/v1/user/cart/${id.bookId}`,{
           headers:{
             Authorization:ACCESS_TOKEN
@@ -61,10 +78,10 @@ function Card({
       
   return (
     <>
-      <div className="card " style={{ width: "15rem" }}>
+      <div className="card p-3 rounded-3" style={{ width: "15rem" }}>
         <img
           src={filePath}
-          className="my-2 mx-1 rounded-3"
+          className="my-1 mx-1 rounded-3"
           alt="..."
           height={200}
           width={200}
