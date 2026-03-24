@@ -14,7 +14,6 @@ function Cart(){
 
     const ACCESS_TOKEN = localStorage.getItem('Token')
     const [products, setProducts] = useState([]);
-    console.log("🚀 ~ Cart ~ products:", products)
 
     async function fetchData() {
         axios.get(import.meta.env.VITE_BASE_URL+_END_POINT,{
@@ -35,7 +34,7 @@ function Cart(){
         }
     , []);
 
-    let Shipping = 100
+    const Shipping = 100
     let calculate = 0 
     products.map((product)=>{
         calculate = calculate + product.price * product.count
@@ -82,6 +81,7 @@ function Cart(){
                             count={product.count}
                             setProducts={setProducts}
                             products={products}
+                            show={false}
                         />
                         ))
                     )}

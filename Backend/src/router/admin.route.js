@@ -1,5 +1,5 @@
 import express from "express";
-import { postBook } from "../controller/sellerHandleProduct.js";
+import { postBook,getProducts,getSpecificProduct,modifyProduct,deleteSpecificProduct} from "../controller/sellerHandleProduct.js";
 import * as FileMiddleWare from '../middleware/uploadFile.js'
 import { createNewuser, deleteUser, updateUser } from "../controller/adminUserContorller.js";
 import verifyToken from "../middleware/verifyToken.js";
@@ -11,5 +11,9 @@ adminRoutes.delete('/deleteuser/:id',verifyToken,deleteUser);
 adminRoutes.patch('/edituser',verifyToken,updateUser)
 
 adminRoutes.post('/post',verifyToken,FileMiddleWare.upload.single('file'),postBook);
+adminRoutes.get('/products',verifyToken,getProducts)
+adminRoutes.post('/products',verifyToken,modifyProduct)
+adminRoutes.get('/products/:id',verifyToken,getSpecificProduct)
+adminRoutes.delete('/products/:id',verifyToken,deleteSpecificProduct)
 
 export default adminRoutes

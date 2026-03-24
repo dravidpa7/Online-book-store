@@ -11,6 +11,7 @@ function Explore() {
   const _END_POINT = '/user/products'
   const ACCESS_TOKEN = localStorage.getItem('Token')
   const [products, setProducts] = useState([]);
+  console.log("🚀 ~ Explore ~ products:", products)
   
   async function fetchData() {
     axios.get(import.meta.env.VITE_BASE_URL+_END_POINT,{
@@ -56,12 +57,15 @@ function Explore() {
               <Card
                 key={product.bookId}
                 bookId={product.bookId}
-                bookName={product.bookName}
+                bookName={product.bookName.substring(0, 35)+'...' }
                 price={product.price}
                 filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                 descrption={product.descrption.substring(0, 40)+'...'}
                 buttonName=" View details"
                 viweDetail={true}
+                stock={product.stock}
+                available = {product.available}
+                show={true}
               />
             ))
           )}

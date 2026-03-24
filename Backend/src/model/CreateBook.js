@@ -33,6 +33,14 @@ const handleBooksData = dbConfig.define(
             type:DataTypes.INTEGER,
             allowNull:false,
         },
+        sold:{
+            type:DataTypes.INTEGER,
+            allowNull:false,
+        },
+        available:{
+            type:DataTypes.BOOLEAN,
+            allowNull:false,
+        },
         updatedBy:{
             type:DataTypes.STRING,
             allowNull:false,

@@ -9,7 +9,8 @@ export const postBook = async (req, res) => {
                 category,
                 price,
                 descrption,
-                stock} = req.body
+                stock
+                } = req.body
         
         const updatedBy = req.user.userId
 
@@ -25,6 +26,8 @@ export const postBook = async (req, res) => {
                 descrption,
                 filePath: removedPath,
                 stock,
+                sold:0,
+                available:true,
                 updatedBy:updatedBy
             }
         )
@@ -33,4 +36,75 @@ export const postBook = async (req, res) => {
     } catch (error) {
         res.send(error.message);   
     }
+}
+
+export const getProducts = async (req,res) => {
+    try {
+        const products = await handleBooksData.findAll({
+
+        })
+
+        res.send(products)
+        
+    } catch (error) {
+        res.send(error.message);   
+    } 
+}
+
+
+export const getSpecificProduct = async (req,res) => {
+    try {
+        const params = req.params.id
+        const resposne = await handleBooksData.findOne({
+            where:{
+                bookId: params
+            }
+        })
+
+        res.send(resposne)
+    } catch (error) {
+        res.send(error.message);   
+    } 
+}
+
+export const modifyProduct = async (req,res) => {
+    try {
+        const {bookId, bookName,category, price,descrption, filePath, stock,sold,available} = req.body
+        const resposne = await handleBooksData.update({
+                bookId,
+                bookName,
+                category,
+                price,
+                descrption,
+                filePath,
+                stock,
+                sold,
+                available
+            },
+            {
+                    where:{
+                        bookId : bookId
+                    }
+            }
+        )
+
+        res.send(resposne)
+    } catch (error) {
+        res.send(error.message);   
+    } 
+}
+
+export const deleteSpecificProduct = async (req,res) => {
+    try {
+        const params = req.params.id
+        const resposne = await handleBooksData.destroy({
+            where:{
+                bookId: params
+            }
+        })
+
+        res.send(resposne)
+    } catch (error) {
+        res.send(error.message);   
+    } 
 }

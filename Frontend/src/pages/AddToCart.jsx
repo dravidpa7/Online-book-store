@@ -36,7 +36,8 @@ const AddToCart = function (){
                     descrption : resposne.data.descrption,
                     filePath : resposne.data.filePath,
                     price : resposne.data.price,
-                    stock : resposne.data.stock
+                    stock : resposne.data.stock,
+                    available : resposne.data.available
                 })
                 console.log(resposne.data);
                 
@@ -65,6 +66,7 @@ const AddToCart = function (){
                     addToCartBtn={true}
                     buttonName=" Add to cart "
                     count={product.count}
+                    available={product.available}
                 />)
             }
         </>

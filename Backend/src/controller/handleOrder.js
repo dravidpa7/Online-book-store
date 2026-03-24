@@ -3,6 +3,7 @@ import {addingCartItems} from "../model/Association.js"
 import {orderData} from '../model/Association.js';
 import {orderJunction} from '../model/Association.js';
 import {cartData} from '../model/Association.js';
+import handleBooksData from '../model/CreateBook.js';
 
 export const order = async(req,res)=>{
     try {
@@ -42,6 +43,46 @@ export const order = async(req,res)=>{
                 filePath:element.filePath,
                 count:element.count
             })
+
+            const res = await handleBooksData.findOne({
+                where:{
+                    bookId:element.bookId
+                },
+                raw:true
+            })
+
+            const amount = res.stock - element.count
+            const solded = res.sold + element.count
+            if(amount ==0){
+                await handleBooksData.update(
+                    {
+                        stock:amount,
+                        sold:solded,
+                        available:0
+                    },
+                    {
+                        where:{
+                            bookId:element.bookId
+                        }
+                    }
+                )
+            }
+            else{
+                await handleBooksData.update(
+                    {
+                        stock:amount,
+                        sold:solded,
+                        available:1
+                    },
+                    {
+                        where:{
+                            bookId:element.bookId
+                        }
+                    }
+                )
+            }
+            
+            
         }
         
         storedData.forEach(element => {
@@ -50,15 +91,13 @@ export const order = async(req,res)=>{
 
         });
 
-        const deleteCart = await addingCartItems.destroy(
+        await addingCartItems.destroy(
             {
                 where:{
                     cartId: userCart.cartId
                 }
             }
         )
-
-        console.log("Total Cost : ", deleteCart);
 
         res.send(totalCost);
         

@@ -31,7 +31,10 @@ function Card({
                 addToCartBtn,
                 count,
                 setProducts,
-                products
+                products,
+                available,
+                show,
+                stock
               }) {
                 
       const navigate = useNavigate();
@@ -87,9 +90,10 @@ function Card({
           width={200}
         />
         <div className="card-body">
-          {price?(<h5 className="card-title fw-bold">${price}</h5>):('')}
+          {price && <h5 className="card-title fw-bold">${price}</h5>}
+          {show && available ? <p className='text-success'>In stock - {stock}</p> :  <p className='text-danger'>out of stock</p>}
           <p className="card-text fw-bold">{bookName}</p>
-          {count?<p>count : {count}</p>:''}
+          {count && <p>count : {count}</p> }
           <p>{descrption}</p>
             {
               addToCartBtn &&   

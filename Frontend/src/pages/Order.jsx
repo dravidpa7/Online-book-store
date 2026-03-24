@@ -8,6 +8,7 @@ import { useState } from "react";
 const Orders = function () {
   const _END_POINT = "/user/orderstatus";
   const fetchData = useFetchAllData(_END_POINT);
+  console.log("🚀 ~ Orders ~ fetchData:", fetchData)
   const navigate = useNavigate();
   const [orderStatus, setOrderStatus] = useState("pending");
   const defaultActive = {
@@ -17,7 +18,6 @@ const Orders = function () {
     cancelled: false,
   };
   const [active, setActive] = useState({ ...defaultActive, pending: true });
-  console.log("🚀 ~ Orders ~ active:", active);
 
   function orderCancelled(orderId) {
     instance
@@ -108,11 +108,10 @@ const Orders = function () {
                       bookId={product.bookId}
                       bookName={product.bookName}
                       price={product.price}
-                      filePath={
-                        import.meta.env.VITE_FETCH_IMAGE + product.filePath
-                      }
+                      filePath={import.meta.env.VITE_FETCH_IMAGE + product.filePath}
                       descrption={product.descrption}
                       count={product.count}
+                      show={false}
                     />
                   );
                 })}
@@ -124,8 +123,11 @@ const Orders = function () {
                 </p>
                 <p>
                   <span className="fw-bold" >Order Status : </span>
-                  <span className={modifiedClass}>{Element.status}</span>
-                  
+                  <span className={modifiedClass}>{Element.status}</span>  
+                </p>
+                <p>
+                  <span className="fw-bold">Date : </span>
+                  {Element.createdAt.split('T')[0]}
                 </p>
                 <p>
                   <span className="fw-bold">Total: </span>
