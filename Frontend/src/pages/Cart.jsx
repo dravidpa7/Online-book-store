@@ -2,10 +2,15 @@ import NavBar from "../components/Navbar"
 import Card from "../components/Card"
 import PageNotFound from "../ErrorPage/PageNotFound";
 import useFetchAllData from "../customHook/useFetchAllData";
+import { instance } from "../config/axios.config";
+import { toast } from "react-toastify";
+
+const notify = () => toast.success("Payment completed");
 
 function Cart(){
     const _END_POINT = '/user/cart'
     const fetchProduct = useFetchAllData(_END_POINT);    
+    console.log("🚀 ~ Cart ~ fetchProduct:", fetchProduct)
 
     let Shipping = 100
     let calculate = 0 
@@ -15,7 +20,16 @@ function Cart(){
     let Total = calculate + Shipping
     const userRole = localStorage.getItem('role')
 
-    
+    function handlePay(){
+        instance.post('http://localhost:3000/api/v1/user/order')
+        .then((response)=>{
+            notify()
+            console.log(response); 
+        })
+        .catch((err) => {
+            console.info("Error creating post",err.message);
+        });
+    }
 
     return (userRole=='buyer' || userRole=='seller' || userRole =='admin' )?(
         <>
@@ -71,7 +85,7 @@ function Cart(){
                                 <td className="fw-bold">$ {Total}</td>
                             </tr>
                             <tr>
-                                <td colSpan="2"><button className="btn btn-primary w-75 text-center">Pay</button></td> 
+                                <td colSpan="2"><button className="btn btn-primary w-75 text-center" onClick={handlePay} >Pay</button></td> 
                             </tr>
                         </tbody>
                     </table>

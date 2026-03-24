@@ -60,6 +60,11 @@ function NavBar(){
                         }
                         {
                             ACCESS_TOKEN ?<li className="nav-item  mx-lg-4">
+                            <Link to="/order" className="nav-link">order</Link>
+                            </li>:''
+                        }
+                        {
+                            ACCESS_TOKEN ?<li className="nav-item  mx-lg-4">
                             <Link to='/' onClick={removeToken} className="nav-link"><i className="bi bi-box-arrow-right"></i></Link>
                             </li>:''
                         }

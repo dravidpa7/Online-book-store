@@ -2,7 +2,7 @@ import { DataTypes } from "sequelize";
 import dbConfiq from "../confiq/dbConfig.js"; 
 
 const orderJunction = dbConfiq.define(
-    'Order-Junction',
+    'order',
     {
         orderId: {
             type: DataTypes.STRING,
@@ -13,6 +13,11 @@ const orderJunction = dbConfiq.define(
             type: DataTypes.STRING,
             allowNull:false
         },
+        status: {
+            type: DataTypes.STRING,
+            allowNull:false
+        },
+
     }
 )
 
