@@ -36,7 +36,6 @@ function SellBook(){
     
 
     function handleSubmit(){
-
         axios.post(import.meta.env.VITE_ADD_BOOK,formData,{
             headers:{
             Authorization:localStorage.getItem('Token')
@@ -51,7 +50,7 @@ function SellBook(){
                 });
     }
     
-    return (userRole == 'seller')?(
+    return (userRole == 'seller' || userRole == 'admin')?(
         <>
             <NavBar/>
             <header className="m-3">
@@ -139,6 +138,7 @@ function SellBook(){
                     access={false}
                     buttonName=" Add to cart"
                     condition={true}
+                    
                 />
                 ))
             )}

@@ -1,7 +1,7 @@
 import express from "express";
 import { userSignUp, userLogin, userLogout } from "../controller/userAuthController.js";
 import { getProductDetails } from "../controller/getProducts.js";
-import { cartItems, getCartItems, removeCartItems } from "../controller/handleCart.js";
+import { cartItems, getCartItems, removeCartItems,getCartItem } from "../controller/handleCart.js";
 import {  order, orderStatus,cancelOrder } from "../controller/handleOrder.js";
 import { getdata } from "../controller/fetchAll.js";
 import verifyToken from "../middleware/verifyToken.js";
@@ -17,6 +17,7 @@ userRoutes.get('/data',getdata)
 userRoutes.get('/products',verifyToken,getProductDetails);
 userRoutes.get('/cart',verifyToken,getCartItems)
 userRoutes.post('/cart',verifyToken,cartItems);
+userRoutes.get('/cart/:id',verifyToken,getCartItem);
 userRoutes.delete('/cart/:id',verifyToken,removeCartItems);
 userRoutes.post('/order',verifyToken,order);
 userRoutes.patch('/order/:id', verifyToken, cancelOrder)

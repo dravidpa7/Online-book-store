@@ -55,7 +55,7 @@ export const getProducts = async (req,res) => {
 export const getSpecificProduct = async (req,res) => {
     try {
         const params = req.params.id
-        const resposne = await handleBooksData.findOne({
+        const resposne = await handleBooksData.findverifyTokenOne({
             where:{
                 bookId: params
             }

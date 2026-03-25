@@ -2,7 +2,6 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
-const notify = () => toast.success("Added to cart");
 const notifyRemove = () => toast.success("Removed from cart");
 const ACCESS_TOKEN = localStorage.getItem('Token')
 
@@ -34,34 +33,20 @@ function Card({
                 products,
                 available,
                 show,
-                stock
+                stock,
+                addToCart,
+                display
               }) {
+      console.log("🚀 ~ Card ~ display:", display)
                 
       const navigate = useNavigate();
-      
-      function addToCart(data){
-        notify()
-        axios.post(`${import.meta.env.VITE_BASE_URL}/user/cart`,
-            data,
-            {
-            headers:{
-              Authorization:ACCESS_TOKEN
-            }
-          })
-            .then((resposne)=>{
-              console.log(resposne);
-            })
-            .catch((err)=>{
-              console.log(err)
-            })
-        }
 
       const removedPath = filePath.split('http://localhost:3000').pop()
 
       function removeCart(id){
         notifyRemove()
         filterfunction(id,setProducts,products)
-        axios.delete(`http://localhost:3000/api/v1/user/cart/${id.bookId}`,{
+        axios.delete(`${import.meta.env.VITE_BASE_URL}/user/cart/${id.bookId}`,{
           headers:{
             Authorization:ACCESS_TOKEN
           }
@@ -96,12 +81,12 @@ function Card({
           {count && <p>count : {count}</p> }
           <p>{descrption}</p>
             {
-              addToCartBtn &&   
+             display && (addToCartBtn &&   
                 <button className="btn btn-primary"
                   onClick={()=>addToCart({bookId,bookName,price,filePath:removedPath,descrption,count:1})}
                 >
                   <i className="bi bi-cart" /> {buttonName}
-                </button>
+                </button>)
             }
             {
               removeCartBtn &&

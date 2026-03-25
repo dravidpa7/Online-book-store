@@ -32,7 +32,9 @@ function Home() {
                 access={true}
                 buttonName=" Add to cart"
                 condition={true}
-                available={product.available}
+                stock={product.stock}
+                available = {product.available}
+                show={true}
               />
             ))
           )}

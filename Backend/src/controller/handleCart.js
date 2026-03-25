@@ -117,3 +117,34 @@ export const removeCartItems = async (req,res) => {
         })
     }    
 }
+
+export const getCartItem = async (req,res) => {
+    try {
+
+        const userId = req.user.userId
+        const productId = req.params.id
+
+        const userCart = await cartData.findOne({
+            where:{
+                userId:userId
+            },
+            raw:true
+        })
+        
+        const response = await addingCartItems.findOne({
+            where:{
+                cartId: userCart.cartId,
+                bookId: productId
+            }
+        })
+
+        res.send(response)
+
+    } catch (error) {
+        return res.json({
+            status : "error",
+            message : error.message
+        })
+    }    
+}
+console.log("🚀 ~ getCartItem ~ getCartItem:", getCartItem)

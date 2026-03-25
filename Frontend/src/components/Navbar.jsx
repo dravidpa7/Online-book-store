@@ -5,12 +5,17 @@ function NavBar(){
     
     const userRole = localStorage.getItem('role')
     const ACCESS_TOKEN = localStorage.getItem('Token')
+    let ADMIN_ACCESS = false
     let SELLER_ACCESS = false
+
     let BUYER_ACCESS = true
 
 
-    if(userRole=='seller'){
+    if(userRole=='seller' || userRole=='admin'){
         SELLER_ACCESS = true
+    }
+    if(userRole=='admin'){
+        ADMIN_ACCESS = true
     }
     const navigate = useNavigate();
 
@@ -51,6 +56,11 @@ function NavBar(){
                         {
                             SELLER_ACCESS? <li className="nav-item  mx-lg-4">
                             <Link to='/sellbook' className="nav-link">Sell your book</Link>
+                            </li>:''    
+                        }
+                        {
+                            ADMIN_ACCESS? <li className="nav-item  mx-lg-4">
+                            <Link to='/admin' className="nav-link">Admin panel</Link>
                             </li>:''    
                         }
                         {
