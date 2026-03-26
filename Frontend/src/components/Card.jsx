@@ -35,9 +35,9 @@ function Card({
                 show,
                 stock,
                 addToCart,
-                display
+                display=true
               }) {
-      console.log("🚀 ~ Card ~ display:", display)
+      console.log("🚀 ~ Card ~ show:", show)
                 
       const navigate = useNavigate();
 
@@ -76,13 +76,13 @@ function Card({
         />
         <div className="card-body">
           {price && <h5 className="card-title fw-bold">${price}</h5>}
-          {show && available ? <p className='text-success'>In stock - {stock}</p> :  <p className='text-danger'>out of stock</p>}
+          {show && (available ? <p className='text-success'>In stock - {stock}</p> :  <p className='text-danger'>out of stock</p>)}
           <p className="card-text fw-bold">{bookName}</p>
           {count && <p>count : {count}</p> }
           <p>{descrption}</p>
             {
-             display && (addToCartBtn &&   
-                <button className="btn btn-primary"
+             (addToCartBtn &&   
+                <button className="btn btn-primary" disabled={!display}
                   onClick={()=>addToCart({bookId,bookName,price,filePath:removedPath,descrption,count:1})}
                 >
                   <i className="bi bi-cart" /> {buttonName}

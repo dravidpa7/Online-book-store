@@ -1,23 +1,20 @@
 import { useEffect, useState } from "react";
 import NavBar from "../components/Navbar"
-import axios from "axios";
 import { useParams } from "react-router";
 import Card from "../components/Card";
 import { toast } from "react-toastify";
+import { instance } from "../config/axios.config";
 
 const notify = () => toast.success("Added to cart");
-const ACCESS_TOKEN = localStorage.getItem('Token')
+const exceed = () => toast.warn("You cannot able to add more than it stock");
 
 async function getCartInfo(setCartItems,id){
-   await axios.get(`http://localhost:3000/api/v1/user/cart/${id}`,{
-                headers:{
-                    Authorization:ACCESS_TOKEN
-                }
-            }).then((resposne)=>{
-                setCartItems(resposne.data)
-            }).catch((err)=>{
-                console.log(err)
-            })
+    instance.get(`/user/cart/${id}`)
+    .then((resposne)=>{
+        setCartItems(resposne.data)
+    }).catch((err)=>{
+        console.log(err)
+    })
 }
 
 const ProductDescrption = function (){
@@ -32,7 +29,6 @@ const ProductDescrption = function (){
         stock : ''
     })
     const [cartItems,setCartItems] = useState([])
-    console.log("🚀 ~ AddToCart ~ cartItems:", cartItems)
     const [display,setDisplay] = useState(true)
     const [currentBook,setCurrentBook] = useState([])
 
@@ -43,11 +39,7 @@ const ProductDescrption = function (){
     async function fetchProduct(id){
         getCartInfo(setCartItems, currentBook)
         setCurrentBook(params.id)
-        await axios.get(`http://localhost:3000/api/v1/user/${id}`,{
-            headers:{
-                Authorization:ACCESS_TOKEN
-            }
-        })
+        instance.get(`/user/${id}`)
         .then((resposne)=>{
             setProducts({
                 bookId : resposne.data.bookId,
@@ -73,17 +65,9 @@ const ProductDescrption = function (){
     },[])
     
     useEffect(()=>{
-        if(cartItems.length != 0 ){
-            console.log(cartItems)
-            console.log("inside the card items useeffect");
-            // console.log(product.stock, cartItems[0].count);
-            
+        if(cartItems.length != 0 ){    
             cartItems.map((Element)=>{
-                console.log("🚀 ~ AddToCart ~ Element.bookId:", Element.bookId)
-                console.log("🚀 ~ AddToCart ~ currentBook:", currentBook)
                 if(Element.bookId === params.id){
-                    console.log("🚀 ~ AddToCart ~ Element.count:", Element.count)
-                    console.log("🚀 ~ AddToCart ~ product.stock:", product.stock)
                     if(Element.count=== product.stock){
                         setDisplay(false)
                     }
@@ -94,26 +78,13 @@ const ProductDescrption = function (){
     },[cartItems,params.id])
     
     function addToCart(data){
-        // setCurrentBook(data.bookId)
-        notify() 
-        axios.post(`${import.meta.env.VITE_BASE_URL}/user/cart`,
-            data,
-            {
-            headers:{
-            Authorization:ACCESS_TOKEN
-            }
-        })
+        instance.post('/user/cart',data)
         .then((resposne)=>{
-            console.log(resposne);
+            resposne.data === 'EXCEED' ? exceed() : notify() 
             })
             .catch((err)=>{ 
             console.log(err)
             })
-        // if(cartItems.length != 0 ){
-        //     if(cartItems.count+1 == product.stock){
-        //         setDisplay(false)
-        //     }
-        // }
     }   
 
 

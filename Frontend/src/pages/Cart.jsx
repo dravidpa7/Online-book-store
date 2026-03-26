@@ -8,12 +8,15 @@ import { useEffect } from "react";
 import { useState } from "react";
 
 const notify = () => toast.success("Payment completed");
+const emptyCart = () => toast.warn("Cart minimum has one product");
+
 
 function Cart(){
     const _END_POINT = '/user/cart'
 
     const ACCESS_TOKEN = localStorage.getItem('Token')
     const [products, setProducts] = useState([]);
+    console.log("🚀 ~ Cart ~ products:", products)
 
     async function fetchData() {
         axios.get(import.meta.env.VITE_BASE_URL+_END_POINT,{
@@ -43,15 +46,20 @@ function Cart(){
     const userRole = localStorage.getItem('role')
 
     function handlePay(){
-        instance.post('http://localhost:3000/api/v1/user/order')
-        .then((response)=>{
-            notify()
-            setProducts([])
-            console.log(response); 
-        })
-        .catch((err) => {
-            console.info("Error creating post",err.message);
-        });
+        if(products.length != 0){
+            instance.post('http://localhost:3000/api/v1/user/order')
+            .then((response)=>{
+                notify()
+                console.log(response); 
+            })
+            .catch((err) => {
+                console.info("Error creating post",err.message);
+            });
+        }
+        else{
+            emptyCart()
+        }
+        
     }
 
     return (userRole=='buyer' || userRole=='seller' || userRole =='admin' )?(
@@ -78,9 +86,9 @@ function Cart(){
                             descrption={product.descrption}
                             removeCartBtn = {true}
                             buttonName=" Remove "
-                            count={product.count}
                             setProducts={setProducts}
                             products={products}
+                            count={product.count}
                             show={false}
                         />
                         ))
