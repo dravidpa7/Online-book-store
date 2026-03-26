@@ -42,8 +42,8 @@ function App() {
               <Route path='/order' element={<Orders/>}/>
               <Route path='/order/:id' element={<OrderCancelled/>}/>
               {SELLER_ACCESS && <Route path="/sellbook" element={<SellBook/>}/>}
-              {ADMIN_ACCESS && <Route path="/admin" element={<AdminPanel/>}/>}
-              {ADMIN_ACCESS && <Route path="/dashboard" element={<AdminDashBoard/>}/>}
+              { <Route path="/admin" element={<AdminPanel/>}/>}
+              { <Route path="/dashboard" element={<AdminDashBoard/>}/>}
               <Route path="*" element={<PageNotFound />} />
           </Routes>
       </BrowserRouter>

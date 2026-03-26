@@ -6,15 +6,9 @@ import Footer from "../components/Footer";
 import AboutSection from "../components/AboutSection";
 import useFetchAllData from "../customHook/useFetchAllData";
 
-
-
-
 function Home() {
-  const _END_POINT = '/user/products'
+  const _END_POINT = '/bestseller'
   const fetchProduct = useFetchAllData(_END_POINT);
-  console.log("🚀 ~ Home ~ fetchProduct:", fetchProduct)
-
-
 
   return (
     <>

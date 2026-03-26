@@ -1,7 +1,6 @@
 import { useState } from "react";
 
 export const  OrderCard = function ({orders,deleteOrder}) {
-  console.log("🚀 ~ OrderCard ~ deleteOrder:", deleteOrder)
   const [deleteOrderId, setDeleteOrderId] = useState(null)
   return (
     <div className="m-3 shadow-lg ">

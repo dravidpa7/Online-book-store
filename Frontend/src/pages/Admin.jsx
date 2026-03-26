@@ -1,6 +1,6 @@
 import NavBar from "../components/Navbar"
 import { OrderCard } from "../components/OrderCard"
-import { instance } from "../config/axios.config"
+import  instance  from "../config/axios.config"
 import { useState, useEffect } from "react"
 import { UserCard } from "../components/UserCard"
 import { ProductCard } from "../components/ProductCard"

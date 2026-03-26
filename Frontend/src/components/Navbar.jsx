@@ -8,9 +8,6 @@ function NavBar(){
     let ADMIN_ACCESS = false
     let SELLER_ACCESS = false
 
-    let BUYER_ACCESS = true
-
-
     if(userRole=='seller' || userRole=='admin'){
         SELLER_ACCESS = true
     }
@@ -80,7 +77,9 @@ function NavBar(){
                         }
                         {
                             ACCESS_TOKEN ?<li className="nav-item  mx-lg-4">
-                            <Link to='/' onClick={removeToken} className="nav-link"><i className="bi bi-box-arrow-right"></i></Link>
+                            <Link to='/' onClick={removeToken} className="nav-link">
+                                <button className='btn btn-danger'>Sign out <i className="bi bi-box-arrow-right"/></button>
+                            </Link>
                             </li>:''
                         }
                     </ul>

@@ -5,6 +5,7 @@ export const getProductDetails = async (req,res) => {
         const productDetails = await handleBooksData.findAll({
 
         })
+        console.log("🚀 ~ getProductDetails ~ productDetails:", productDetails)
 
         res.send(productDetails);
     }
@@ -23,10 +24,24 @@ export const getSpecificProduct = async(req,res)=>{
                 bookId : params
             }
         })
+        console.log("🚀 ~ getSpecificProduct ~ productDetail:", productDetail)
 
         res.send(productDetail);
     }
     catch(error){
+        res.send({ errorName:error.name, errorMessage:error.message });   
+    }
+}
+
+export const BestSoldBook = async (req,res) => {
+    try {
+        const productDetails = await handleBooksData.findAll({
+
+        })
+
+        res.send(productDetails);
+
+    } catch(error){
         res.send({ errorName:error.name, errorMessage:error.message });   
     }
 }

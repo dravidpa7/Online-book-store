@@ -1,6 +1,6 @@
 
 export const ProductCard = function({products}){
-
+    const imagePath = import.meta.env.VITE_FETCH_IMAGE
     return(
         <div className="m-3 shadow-lg ">
             <table className="table table-white table-striped p-3">
@@ -11,7 +11,7 @@ export const ProductCard = function({products}){
                     <th>Category</th>
                     <th>Price</th>
                     <th>Descrption</th>
-                    <th>Path</th>
+                    <th>Cover image</th>
                     <th>Stock</th>
                     <th>sold</th>
                     <th>available</th>
@@ -38,10 +38,10 @@ export const ProductCard = function({products}){
                                     <td>{Element.category}</td>
                                     <td>{Element.price}</td>
                                     <td>{Element.descrption}</td>
-                                    <td>{Element.filePath}</td>
+                                    <td><img className="h-50 w-50" src={imagePath+Element.filePath} alt="" /></td>
                                     <td>{Element.stock}</td>
                                     <td>{Element.sold}</td>
-                                    <td>{Element.available ? "available" : "not available"}</td>
+                                    <td className={Element.available?"text-success":"text-danger"}>{Element.available ? "available" : "not available"}</td>
                                     <td>{Element.updatedBy}</td>
                                     <td>
                                         <button className="btn btn-primary">

@@ -8,10 +8,9 @@ import { useState } from "react";
 
 
 function Explore() {
-  const _END_POINT = '/user/products'
+  const _END_POINT = '/products'
   const ACCESS_TOKEN = localStorage.getItem('Token')
   const [products, setProducts] = useState([]);
-  console.log("🚀 ~ Explore ~ products:", products)
   
   async function fetchData() {
     axios.get(import.meta.env.VITE_BASE_URL+_END_POINT,{

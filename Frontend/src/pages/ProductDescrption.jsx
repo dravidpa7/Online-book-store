@@ -3,21 +3,30 @@ import NavBar from "../components/Navbar"
 import { useParams } from "react-router";
 import Card from "../components/Card";
 import { toast } from "react-toastify";
-import { instance } from "../config/axios.config";
+import  instance  from "../config/axios.config";
 
 const notify = () => toast.success("Added to cart");
 const exceed = () => toast.warn("You cannot able to add more than it stock");
+const login = () => toast.warn("To add card need to login first");
 
-async function getCartInfo(setCartItems,id){
-    instance.get(`/user/cart/${id}`)
-    .then((resposne)=>{
-        setCartItems(resposne.data)
-    }).catch((err)=>{
-        console.log(err)
-    })
+async function getCartInfo(setCartItems,id,token){
+    if(token){
+        try {
+            await instance.get(`/user/cart/${id}`)
+                .then((resposne)=>{
+                    setCartItems(resposne.data)
+                }).catch((err)=>{
+                    console.log(err)
+                })
+        } catch (error) {
+            console.log(error);
+            
+        }
+    }
 }
 
 const ProductDescrption = function (){
+    const token = localStorage.getItem('Token')
 
     const [product, setProducts] = useState({
         bookId : '',
@@ -37,24 +46,24 @@ const ProductDescrption = function (){
     
 
     async function fetchProduct(id){
-        getCartInfo(setCartItems, currentBook)
+        getCartInfo(setCartItems, currentBook,token)
         setCurrentBook(params.id)
-        instance.get(`/user/${id}`)
-        .then((resposne)=>{
-            setProducts({
-                bookId : resposne.data.bookId,
-                bookName : resposne.data.bookName,
-                category : resposne.data.category,
-                descrption : resposne.data.descrption,
-                filePath : resposne.data.filePath,
-                price : resposne.data.price,
-                stock : resposne.data.stock,
-                available : resposne.data.available
+        instance.get(`/product/${id}`)
+            .then((resposne)=>{
+                setProducts({
+                    bookId : resposne.data.bookId,
+                    bookName : resposne.data.bookName,
+                    category : resposne.data.category,
+                    descrption : resposne.data.descrption,
+                    filePath : resposne.data.filePath,
+                    price : resposne.data.price,
+                    stock : resposne.data.stock,
+                    available : resposne.data.available
+                })
+                if(resposne.data.available === false){
+                    setDisplay(false)
+                }
             })
-            if(resposne.data.available === false){
-                setDisplay(false)
-            }
-        })
         .catch((err)=>{
             console.log(err)
         })
@@ -77,14 +86,23 @@ const ProductDescrption = function (){
         }
     },[cartItems,params.id])
     
-    function addToCart(data){
-        instance.post('/user/cart',data)
-        .then((resposne)=>{
-            resposne.data === 'EXCEED' ? exceed() : notify() 
-            })
-            .catch((err)=>{ 
-            console.log(err)
-            })
+    async function addToCart(data){
+         if(!token){
+                    // setDisplay(false)
+            login()
+            return
+        }
+        try {
+            await instance.post('/user/cart',data)
+            .then((resposne)=>{
+                resposne.data === 'EXCEED' ? exceed() : notify() 
+                })
+                .catch((err)=>{ 
+                console.log(err)
+                })
+        } catch (error) {
+            console.log("🚀 ~ addToCart ~ error:", error)
+        }
     }   
 
 

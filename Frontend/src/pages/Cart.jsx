@@ -1,7 +1,7 @@
 import NavBar from "../components/Navbar"
 import Card from "../components/Card"
 import PageNotFound from "../ErrorPage/PageNotFound";
-import { instance } from "../config/axios.config";
+import  instance  from "../config/axios.config";
 import { toast } from "react-toastify";
 import axios from "axios";
 import { useEffect } from "react";

@@ -1,6 +1,6 @@
-import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import instance from '../config/axios.config';
 
 const notifyRemove = () => toast.success("Removed from cart");
 const ACCESS_TOKEN = localStorage.getItem('Token')
@@ -46,12 +46,8 @@ function Card({
       function removeCart(id){
         notifyRemove()
         filterfunction(id,setProducts,products)
-        axios.delete(`${import.meta.env.VITE_BASE_URL}/user/cart/${id.bookId}`,{
-          headers:{
-            Authorization:ACCESS_TOKEN
-          }
-        })
-        .then((resposne)=>{
+        instance.delete(`/user/cart/${id.bookId}`)
+          .then((resposne)=>{
             console.log(resposne);
 
           })

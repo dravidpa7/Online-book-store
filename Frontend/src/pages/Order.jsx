@@ -1,7 +1,7 @@
 import useFetchAllData from "../customHook/useFetchAllData";
 import NavBar from "../components/Navbar";
 import Card from "../components/Card";
-import { instance } from "../config/axios.config";
+import  instance  from "../config/axios.config";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 

@@ -30,16 +30,20 @@ function SignUp({
 
           <Inputbox
               inputType = {"email"}
-              placeHolder = {"Enter email name"}
+              placeHolder = {"Enter email id"}
               intialValue = {userDetail}
               setterFunction = {setUserDetail}
               id= "email"
               labelData="Email"
           />
+          <ErrorLabel
+              type={visible.email}
+              text="Enter valid email id ex: sample@gmail.com"
+          />
           
           <Dropdown 
             name='role'
-            labelName="Role"
+            labelName="select role"
             id='role'
             initialValue={userDetail}
             setterFunction={setUserDetail} 
@@ -61,6 +65,11 @@ function SignUp({
           <ErrorLabel
               type={visible.password}
               text="Enter valid password"
+              info={`* Password should contain min 8 charecter
+                    constrain min  - 1 capital letter
+                                   - 1 small letter
+                                   - 1 number
+                                   - 1 special charecter`}
           />
 
 

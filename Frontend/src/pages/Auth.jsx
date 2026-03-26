@@ -1,10 +1,9 @@
 import { useState } from "react"
-import { isValidPassword, isValidUserName,isDropDownDefault } from "../utils/formValidation";
+import { isValidPassword, isValidUserName,isDropDownDefault,isValidEmail } from "../utils/formValidation";
 import { useNavigate } from 'react-router-dom';
 import SignIn from "./SignIn";
 import SignUp from "./SignUp";
-// import axios from "axios";
-import {instance} from "../config/axios.config";
+import instance from "../config/axios.config";
 
 function  Auth(){
     const [showForm,setShowForm] = useState(false)
@@ -36,7 +35,7 @@ function  Auth(){
         event.preventDefault();
 
         if(showForm){
-            const{name,role,password,rePassword} = userDetail
+            const{name,role,email,password,rePassword} = userDetail
 
             if(!isValidUserName(name)){
                 setterVisible({...visible,name:true});
@@ -45,6 +44,11 @@ function  Auth(){
 
             if(!isValidPassword(password)){
                 setterVisible({...visible,password:true});
+                return ""
+            }
+
+            if(!isValidEmail(email)){
+                setterVisible({...visible,email:true});
                 return ""
             }
 
