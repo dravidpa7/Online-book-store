@@ -12,6 +12,7 @@ import { ToastContainer } from 'react-toastify';
 import Orders from './pages/Order';
 import { OrderCancelled } from './ErrorPage/OrderCanelled';
 import { AdminPanel } from './pages/Admin';
+import { AdminDashBoard } from './pages/AdminDashBoard';
 
 function App() {
   const userRole = localStorage.getItem('role')
@@ -42,6 +43,7 @@ function App() {
               <Route path='/order/:id' element={<OrderCancelled/>}/>
               {SELLER_ACCESS && <Route path="/sellbook" element={<SellBook/>}/>}
               {ADMIN_ACCESS && <Route path="/admin" element={<AdminPanel/>}/>}
+              {ADMIN_ACCESS && <Route path="/dashboard" element={<AdminDashBoard/>}/>}
               <Route path="*" element={<PageNotFound />} />
           </Routes>
       </BrowserRouter>

@@ -12,3 +12,25 @@ export const getOrderDetails = async (req,res) => {
         res.send({ errorName:error.name, errorMessage:error.message });   
     } 
 }
+
+export const deleteOrder = async (req,res) => {
+    try {
+        const orderId = req.params.id
+
+        const deletedOrder = await orderJunction.destroy({
+            where:{
+                orderId
+            }
+        })
+
+        res.send(deletedOrder);
+
+        
+    } catch (error) {
+        res.send({ 
+            errorName:error.name, 
+            errorMessage:error.message 
+        });   
+    } 
+    
+}

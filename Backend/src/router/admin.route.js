@@ -3,7 +3,7 @@ import { postBook,getProducts,getSpecificProduct,modifyProduct,deleteSpecificPro
 import * as FileMiddleWare from '../middleware/uploadFile.js'
 import { createNewuser, deleteUser, updateUser ,getAllUsers} from "../controller/adminUserContorller.js";
 import verifyToken from "../middleware/verifyToken.js";
-import { getOrderDetails } from "../controller/adminOrderController.js";
+import { getOrderDetails ,deleteOrder} from "../controller/adminOrderController.js";
 
 const adminRoutes = express.Router();
 
@@ -19,4 +19,5 @@ adminRoutes.get('/products/:id',verifyToken,getSpecificProduct)
 adminRoutes.delete('/products/:id',verifyToken,deleteSpecificProduct)
 
 adminRoutes.get('/order',verifyToken,getOrderDetails)
+adminRoutes.delete('/order/:id',verifyToken,deleteOrder)
 export default adminRoutes

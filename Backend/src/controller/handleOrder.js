@@ -44,15 +44,15 @@ export const order = async(req,res)=>{
                 count:element.count
             })
 
-            const res = await handleBooksData.findOne({
+            const response = await handleBooksData.findOne({
                 where:{
                     bookId:element.bookId
                 },
                 raw:true
             })
 
-            const amount = res.stock - element.count
-            const solded = res.sold + element.count
+            const amount = response.stock - element.count
+            const solded = response.sold + element.count
             if(amount ==0){
                 await handleBooksData.update(
                     {
@@ -88,7 +88,6 @@ export const order = async(req,res)=>{
         storedData.forEach(element => {
             orderCreation(element)
             totalCost = totalCost + element.price;
-
         });
 
         await addingCartItems.destroy(

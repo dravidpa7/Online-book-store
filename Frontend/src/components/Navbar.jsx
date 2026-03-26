@@ -64,6 +64,11 @@ function NavBar(){
                             </li>:''    
                         }
                         {
+                            ADMIN_ACCESS? <li className="nav-item  mx-lg-4">
+                            <Link to='/dashboard' className="nav-link">Admin dashboard</Link>
+                            </li>:''    
+                        }
+                        {
                             ACCESS_TOKEN ?<li className="nav-item  mx-lg-4">
                             <Link to="/cart" className="nav-link"><i className="bi bi-cart"></i></Link>
                             </li>:''

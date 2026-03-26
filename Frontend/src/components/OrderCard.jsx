@@ -1,5 +1,8 @@
+import { useState } from "react";
 
-export const OrderCard = function ({orders}) {
+export const  OrderCard = function ({orders,deleteOrder}) {
+  console.log("🚀 ~ OrderCard ~ deleteOrder:", deleteOrder)
+  const [deleteOrderId, setDeleteOrderId] = useState(null)
   return (
     <div className="m-3 shadow-lg ">
 
@@ -38,7 +41,7 @@ export const OrderCard = function ({orders}) {
                         </button>
                         </td>
                         <td>
-                        <button className="btn btn-danger">
+                        <button className="btn btn-danger" onClick={()=>setDeleteOrderId(Element.orderId)} data-bs-toggle="modal" data-bs-target="#staticBackdrop">
                             <i className="bi bi-trash" />
                         </button>
                         </td>
@@ -50,6 +53,22 @@ export const OrderCard = function ({orders}) {
             }
         </tbody>
       </table>
+      <div class="modal fade " id="staticBackdrop"  tabIndex="-1">
+            <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Do you need to delete this order
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal" onClick={()=>deleteOrder(deleteOrderId)}>Delete</button>
+                </div>
+                </div>
+            </div>
+        </div>
     </div>
   );
 };

@@ -11,6 +11,12 @@ export const AdminPanel = () =>{
     const [users,setUsers] = useState([])
     const [activeTab, setActivetab] = useState('orders')
     const [products,setProducts] = useState([])
+    const defaultActive = {
+        order: false,
+        user: false,
+        product: false,
+    };
+    const [active, setActive] = useState({ ...defaultActive, order: true });
 
     function handleTabs(value){
         setActivetab(value)
@@ -33,9 +39,7 @@ export const AdminPanel = () =>{
             .catch((err) => {
                 console.info("Error creating post",err.message);
             });
-        
-            // http://localhost:3000/api/v1/admin/products
-        
+                
         instance.get(`${import.meta.env.VITE_BASE_URL}/admin/products`)
             .then((response)=>{
                 setProducts(response.data);
@@ -51,6 +55,17 @@ export const AdminPanel = () =>{
         }
     , [])
 
+
+    function deleteOrder(bookId){
+        instance.delete(`${import.meta.env.VITE_BASE_URL}/admin/order/${bookId}`)
+        .then((response)=>{
+                fetchData()
+               console.log(response);
+            })
+            .catch((err) => {
+                console.info("Error creating post",err.message);
+            });
+    }
         
     return (
         
@@ -60,20 +75,35 @@ export const AdminPanel = () =>{
                 <div className="card-header">
                     <ul className="nav nav-tabs card-header-tabs">
                     <li className="nav-item">
-                        <button className="nav-link" onClick={()=>handleTabs('orders')}>Orders</button>
+                        <button
+                        className={active.order ? "nav-link active" : "nav-link "}
+                        onClick={()=>{
+                            handleTabs('orders')
+                            setActive({ ...defaultActive, order: true })
+                        }}>Orders</button>
                     </li>
                     <li className="nav-item">
-                        <button className="nav-link" onClick={()=>handleTabs('users')}>Users</button>
+                        <button 
+                        className={active.user ? "nav-link active" : "nav-link "} 
+                        onClick={()=>{
+                            handleTabs('users')
+                            setActive({ ...defaultActive, user: true })
+                            }}>Users</button>
                     </li>
                     <li className="nav-item">
-                        <button className="nav-link" onClick={()=>handleTabs('products')}>Products</button>
+                        <button 
+                        className={active.product ? "nav-link active" : "nav-link "} 
+                        onClick={()=>{
+                            handleTabs('products')
+                            setActive({ ...defaultActive, product: true })
+                        }}>Products</button>
                     </li>
                     </ul>
                 </div>
             </div>
             {
                 {
-                    'orders':<OrderCard orders = {orders}/>,
+                    'orders':<OrderCard orders = {orders} deleteOrder={deleteOrder}/>,
                     'users':<UserCard users={users}/>,
                     'products':<ProductCard products={products}/>
                 }[activeTab]

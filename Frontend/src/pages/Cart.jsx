@@ -40,7 +40,7 @@ function Cart(){
     const Shipping = 100
     let calculate = 0 
     products.map((product)=>{
-        calculate = calculate + product.price * product.count
+        calculate = calculate + product.price * product.count 
     })
     let Total = calculate + Shipping
     const userRole = localStorage.getItem('role')
@@ -50,6 +50,7 @@ function Cart(){
             instance.post('http://localhost:3000/api/v1/user/order')
             .then((response)=>{
                 notify()
+                setProducts([])
                 console.log(response); 
             })
             .catch((err) => {
