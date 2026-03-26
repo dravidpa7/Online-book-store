@@ -1,7 +1,7 @@
 import express from "express";
 import { postBook,getProducts,getSpecificProduct,modifyProduct,deleteSpecificProduct} from "../controller/sellerHandleProduct.js";
 import * as FileMiddleWare from '../middleware/uploadFile.js'
-import { createNewuser, deleteUser, updateUser } from "../controller/adminUserContorller.js";
+import { createNewuser, deleteUser, updateUser ,getAllUsers} from "../controller/adminUserContorller.js";
 import verifyToken from "../middleware/verifyToken.js";
 import { getOrderDetails } from "../controller/adminOrderController.js";
 
@@ -10,6 +10,7 @@ const adminRoutes = express.Router();
 adminRoutes.post('/addUser',verifyToken,createNewuser)
 adminRoutes.delete('/deleteuser/:id',verifyToken,deleteUser);
 adminRoutes.patch('/edituser',verifyToken,updateUser)
+adminRoutes.get('/users',verifyToken,getAllUsers)
 
 adminRoutes.post('/post',verifyToken,FileMiddleWare.upload.single('file'),postBook);
 adminRoutes.get('/products',verifyToken,getProducts)

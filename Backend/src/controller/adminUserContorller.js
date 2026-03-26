@@ -50,7 +50,7 @@ export const updateUser = async(req,res)=>{
 
         const{ userId, name,mail,role,password ,active } = req.body
 
-        const updatedResposne = UserData.update({
+        const updatedResposne = await UserData.update({
                 userId,
                 name,
                 mail,
@@ -70,4 +70,19 @@ export const updateUser = async(req,res)=>{
             message : error.message
         })
     }
+}
+
+export const getAllUsers = async (re,res) => {
+    try {
+        const getAllUsers =await UserData.findAll({
+
+        })
+        res.send(getAllUsers)
+        
+    } catch (error) {
+        return res.json({
+            status : "error",
+            message : error.message
+        })
+    }  
 }

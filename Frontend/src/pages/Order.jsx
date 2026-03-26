@@ -93,7 +93,6 @@ const Orders = function () {
         const statusColor = (Element.status == 'pending') ? "warning" : 
                             (Element.status == 'shipped') ? "info" : 
                             (Element.status == 'completed') ? "success" : "danger";
-
         const modifiedClass = `text-${statusColor} fw-bold`
 
         if ( Element.status == orderStatus ) {
