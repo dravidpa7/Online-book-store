@@ -1,7 +1,7 @@
 import { DataTypes, UUID } from "sequelize";
-import dbConfiq from "../confiq/dbConfig.js";
+import dbConfig from "../confiq/dbConfig.js";
 
-const handleBooksData = dbConfiq.define(
+const handleBooksData = dbConfig.define(
     'Products',
     {
         bookId: {
@@ -31,6 +31,14 @@ const handleBooksData = dbConfiq.define(
         },
         stock:{
             type:DataTypes.INTEGER,
+            allowNull:false,
+        },
+        sold:{
+            type:DataTypes.INTEGER,
+            allowNull:false,
+        },
+        available:{
+            type:DataTypes.BOOLEAN,
             allowNull:false,
         },
         updatedBy:{

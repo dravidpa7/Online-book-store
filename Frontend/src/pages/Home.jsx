@@ -7,7 +7,7 @@ import AboutSection from "../components/AboutSection";
 import useFetchAllData from "../customHook/useFetchAllData";
 
 function Home() {
-  const _END_POINT = '/user/products'
+  const _END_POINT = '/bestseller'
   const fetchProduct = useFetchAllData(_END_POINT);
 
   return (
@@ -23,15 +23,20 @@ function Home() {
           ) : (
             fetchProduct.map((product) => (
               <Card
-                key={product.bookId}
-                bookName={product.bookName}
-                price={product.price}
-                filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
-                descrption={product.descrption}
-                access={true}
-                buttonName=" Add to cart"
-                condition={true}
-              />
+                  key={product.bookId}
+                  bookId={product.bookId}
+                  bookName={product.bookName.substring(0, 30)+'...'}
+                  price={product.price}
+                  filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
+                  descrption={product.descrption.substring(0, 40)+'...'}
+                  access={true}
+                  buttonName=" View Details"
+                  condition={true}
+                  stock={product.stock}
+                  available = {product.available}
+                  show={true}
+                  viweDetail={true}
+                />
             ))
           )}
         </div>

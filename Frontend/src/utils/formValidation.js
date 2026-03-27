@@ -9,10 +9,16 @@ function isValidPassword(password){
     return regex.test(password)
 }
 
+
+function isValidEmail(password){
+    const regex = /^[a-z0-9](\.?[a-z0-9]){5,}@g(oogle)?mail\.com$/
+    return regex.test(password)
+}
+
 function isDropDownDefault(role){
     if (role==='buyer' || role ==="seller" )
         return true
     return false
 }
  
-export  {isValidUserName,isValidPassword,isDropDownDefault}
+export  {isValidUserName,isValidPassword,isDropDownDefault,isValidEmail}

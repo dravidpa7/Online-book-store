@@ -1,12 +1,23 @@
 import axios from "axios";
-const ACCESS_TOKEN = localStorage.getItem('Token')
 
-export const instance = axios.create(
-    {
-        baseURL: import.meta.env.VITE_BASE_URL,
-        headers:{
-            Authorization:localStorage.getItem('Token')
-        }
+const instance = axios.create({
+  baseURL: import.meta.env.VITE_BASE_URL,
+});
+
+instance.interceptors.request.use(
+  (config) => {
+
+    const token = localStorage.getItem("Token");
+
+    if (token) {
+      config.headers["Authorization"] = token;
     }
+    return config;
+  },
+  (error) => {
+
+    return Promise.reject(error);
+  }
 );
 
+export default instance;
