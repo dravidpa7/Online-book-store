@@ -87,8 +87,27 @@ export const AdminPanel = () =>{
     }
 
     function deleteBook(bookId){
-        console.log("🚀 ~ deleteBook ~ bookId:", bookId)
         instance.delete(`${import.meta.env.VITE_BASE_URL}/admin/products/${bookId}`)
+        .then(()=>{
+                fetchData()
+            })
+            .catch((err) => {
+                console.info("Error creating post",err.message);
+            });
+    }
+
+    function updateUserDetails(data){
+        instance.patch(`${import.meta.env.VITE_BASE_URL}/admin/edituser`,data)
+        .then(()=>{
+                fetchData()
+            })
+            .catch((err) => {
+                console.info("Error creating post",err.message);
+            });
+    }
+
+    function deleteUser(userId){
+        instance.delete(`${import.meta.env.VITE_BASE_URL}/admin/deleteuser/${userId}`)
         .then(()=>{
                 fetchData()
             })
@@ -134,7 +153,7 @@ export const AdminPanel = () =>{
             {
                 {
                     'orders':<OrderCard orders = {orders} deleteOrder={deleteOrder} updateOrder={updateOrder}/>,
-                    'users':<UserCard users={users} />,
+                    'users':<UserCard users={users} updateUserDetails={updateUserDetails} deleteUser={deleteUser}/>,
                     'products':<ProductCard products={products} updateBoook={updateBoook} deleteBook={deleteBook}/>
                 }[activeTab]
             }

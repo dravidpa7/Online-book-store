@@ -6,7 +6,6 @@ export const  OrderCard = function ({orders,deleteOrder,updateOrder}) {
     orderId:"",
     status:""
   })
-  console.log("🚀 ~ OrderCard ~ status:", status)
   const [orderDetails, setOrderDetails] = useState({
     orderId:"",
     userId:"",

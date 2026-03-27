@@ -17,7 +17,6 @@ export const ProductCard = function({products, updateBoook,deleteBook}){
 
     const [selectedFile, setSelectedFile] = useState(null);
     const [deleteBookId, setDeleteBookId] = useState(null)
-    console.log("🚀 ~ ProductCard ~ deleteBookId: >>>", deleteBookId)
 
 
     const handleFileChange = (event) => {
@@ -158,11 +157,18 @@ export const ProductCard = function({products, updateBoook,deleteBook}){
                     </div>
                     <div className="d-flex flex-column">
                         <label htmlFor="">Cover Image</label>
-                        <input  type="file"
-                                id="image"
-                                accept="image/*"
-                                onChange={handleFileChange}
-                        />
+                        <div className="d-flex ">
+                            <div className="h-100">
+                                <img className="h-50 w-50" src={imagePath+bookDetails.filePath} alt="" />
+                            </div>
+                            <div>
+                                <input  type="file"
+                                    id="image"
+                                    accept="image/*"
+                                    onChange={handleFileChange}
+                                />
+                            </div>
+                        </div>
                     </div>
                     <div className="d-flex flex-column">
                         <label htmlFor="">Stock</label>
