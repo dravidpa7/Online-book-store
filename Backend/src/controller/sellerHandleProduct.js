@@ -95,7 +95,6 @@ export const modifyProduct = async (req,res) => {
                     }
             }
         )
-        console.log("🚀 ~ modifyProduct out  ~ stock:", stock)
         if(stock || stock === 0 ){
             if(stock>0){
                 await handleBooksData.update({
@@ -142,6 +141,22 @@ export const deleteSpecificProduct = async (req,res) => {
         })
 
         res.send(resposne)
+    } catch (error) {
+        res.send(error.message);   
+    } 
+}
+
+
+export const getOwnBook = async (req,res) => {
+    try {
+        const userId = req.user.userId
+        const getOwnBook = await handleBooksData.findAll({
+            where:{
+                updatedBy:userId
+            }
+        })
+
+        res.send(getOwnBook)
     } catch (error) {
         res.send(error.message);   
     } 

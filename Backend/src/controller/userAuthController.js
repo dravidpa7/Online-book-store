@@ -52,10 +52,7 @@ export const userLogin = async(req,res)=>{
             })
         }
 
-        const isCorrectPassword = await bcrypt.compare(password,currentUser.password)
-
-       
-        
+        const isCorrectPassword = await bcrypt.compare(password,currentUser.password) 
 
         if (isCorrectPassword) {
             const token = jwt.sign({
@@ -93,6 +90,24 @@ export const userLogout = async (req , res)=>{
             return res.send(currentUser).status(200)
         }
 
+    } catch (error) {
+        return res.json({
+            success: false,
+            status: error.message        
+        })
+    }
+}
+
+export const getCurrentUserProfile = async (req,res) => {
+    try {
+        const userId = req.user.userId
+
+        const currentUser = await UserData.findOne({
+            where: { userId },
+        });
+
+        res.send(currentUser)
+        
     } catch (error) {
         return res.json({
             success: false,

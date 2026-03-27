@@ -1,10 +1,11 @@
 import NavBar from "../components/Navbar"
 import Inputbox from "../components/Inputbox"
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import axios from "axios";
 import useFetchAllData from "../customHook/useFetchAllData";
 import Card from "../components/Card";
 import PageNotFound from "../ErrorPage/PageNotFound";
+import instance from "../config/axios.config";
 
 function SellBook(){
     const [bookDetail, setBookDetail] = useState({
@@ -17,13 +18,25 @@ function SellBook(){
         });
     const userRole = localStorage.getItem('role')
     const [selectedFile, setSelectedFile] = useState(null);
+    const [fetchProduct, setFetchProduct] = useState([])
 
     const handleFileChange = (event) => {
         setSelectedFile(event.target.files[0]);
     };
 
-    const _END_POINT = '/user/products'
-    const fetchProduct = useFetchAllData(_END_POINT);
+    async function fetchData() {     
+        instance.get(`${import.meta.env.VITE_BASE_URL}/seller/products`)
+                .then((response)=>{
+                    setFetchProduct(response.data);
+                })
+                .catch((err) => {
+                    console.info("Error creating post",err.message);
+                });
+    }
+    useEffect(() => {  
+        fetchData()
+        }
+    , [])
 
     const formData = new FormData();
     formData.append("bookName", bookDetail.bookName );
@@ -33,7 +46,15 @@ function SellBook(){
     formData.append("file", selectedFile);
     formData.append("stock", bookDetail.stock );
 
-    
+    function deleteBook(bookId){
+        instance.delete(`${import.meta.env.VITE_BASE_URL}/admin/products/${bookId}`)
+        .then(()=>{
+                fetchData()
+            })
+            .catch((err) => {
+                console.info("Error creating post",err.message);
+            });
+    }
 
     function handleSubmit(){
         axios.post(import.meta.env.VITE_ADD_BOOK,formData,{
@@ -132,13 +153,17 @@ function SellBook(){
                 <Card
                     key={product.bookId}
                     bookName={product.bookName}
+                    bookId={product.bookId}
                     price={product.price}
                     filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                     descrption={product.descrption}
                     access={false}
-                    buttonName=" Add to cart"
                     condition={true}
-                    
+                    stock={product.stock}
+                    show={true}
+                    sellerActions={true}
+                    available={product.available}
+                    deleteBook={deleteBook}
                 />
                 ))
             )}

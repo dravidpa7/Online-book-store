@@ -8,7 +8,6 @@ import { useState } from "react";
 const Orders = function () {
   const _END_POINT = "/user/orderstatus";
   const fetchData = useFetchAllData(_END_POINT);
-  console.log("🚀 ~ Orders ~ fetchData:", fetchData)
   const navigate = useNavigate();
   const [orderStatus, setOrderStatus] = useState("pending");
   const defaultActive = {

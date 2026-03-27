@@ -24,7 +24,6 @@ function Card({
                 price,
                 filePath,
                 descrption,
-                buttonName,
                 viweDetail,
                 removeCartBtn,
                 addToCartBtn,
@@ -35,7 +34,10 @@ function Card({
                 show,
                 stock,
                 addToCart,
-                display=true
+                display=true,
+                deleteBook,
+                sellerActions
+                ,
               }) {
       console.log("🚀 ~ Card ~ show:", show)
                 
@@ -71,9 +73,9 @@ function Card({
           width={200}
         />
         <div className="card-body">
-          {price && <h5 className="card-title fw-bold">${price}</h5>}
+          {price && <h5 className="card-title fw-bold">{bookName}</h5>}
           {show && (available ? <p className='text-success'>In stock - {stock}</p> :  <p className='text-danger'>out of stock</p>)}
-          <p className="card-text fw-bold">{bookName}</p>
+          <p className="card-text fw-bold">${price}</p>
           {count && <p>count : {count}</p> }
           <p>{descrption}</p>
             {
@@ -81,7 +83,7 @@ function Card({
                 <button className="btn btn-primary" disabled={!display}
                   onClick={()=>addToCart({bookId,bookName,price,filePath:removedPath,descrption,count:1})}
                 >
-                  <i className="bi bi-cart" /> {buttonName}
+                  <i className="bi bi-cart" /> Add to cart
                 </button>)
             }
             {
@@ -89,15 +91,26 @@ function Card({
                 <button className="btn btn-danger"
                   onClick={()=>removeCart({bookId})}
                 >
-                  <i className="bi bi-trash3" /> {buttonName}
+                  <i className="bi bi-trash3" /> Remove Cart
                 </button>
             }
             {
               viweDetail && 
               <button className="btn btn-primary"
                   onClick={()=>getProduct(bookId)}
-                 > {buttonName}
+                 > viweDetail
                 </button>
+            }
+            {
+              sellerActions &&
+                <div className='d-flex '>
+                  <button className="btn btn-danger m-1"
+                    onClick={()=>deleteBook(bookId)}> Remove product
+                  </button>
+                  <button className="btn btn-primary m-1"
+                  
+                  > update stock </button>
+                </div>
             }
         </div>
       </div>

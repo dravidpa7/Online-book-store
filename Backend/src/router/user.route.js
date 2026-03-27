@@ -1,5 +1,5 @@
 import express from "express";
-import { userSignUp, userLogin, userLogout } from "../controller/userAuthController.js";
+import { userSignUp, userLogin, userLogout, getCurrentUserProfile } from "../controller/userAuthController.js";
 // import { getProductDetails } from "../controller/getProducts.js";
 import { cartItems, getCartItems, removeCartItems,getCartItem } from "../controller/handleCart.js";
 import {  order, orderStatus,cancelOrder } from "../controller/handleOrder.js";
@@ -13,6 +13,7 @@ userRoutes.post('/signup',userSignUp);
 userRoutes.post('/login',userLogin);
 userRoutes.post('/logout',userLogout);
 userRoutes.get('/data',getdata)
+userRoutes.get('/profileinfo',verifyToken,getCurrentUserProfile)
 
 // userRoutes.get('/products',getProductDetails);
 userRoutes.get('/cart',verifyToken,getCartItems)

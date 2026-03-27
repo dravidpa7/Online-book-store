@@ -97,7 +97,8 @@ function Cart(){
 
                 </div>
                 </div>  
-                <div className="col-12 col-md-3 m-5">
+                {
+                    products.length != 0 && <div className="col-12 col-md-3 m-5">
                     <h3>Order summary</h3>
                     <table className="table">
                         <thead>
@@ -125,6 +126,7 @@ function Cart(){
                         </tbody>
                     </table>
                 </div>
+                }
             </div>
         </>
     ):<PageNotFound/>
