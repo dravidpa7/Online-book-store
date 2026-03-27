@@ -34,3 +34,24 @@ export const deleteOrder = async (req,res) => {
     } 
     
 }
+
+export const updateOrder = async (req,res) => {
+    try {
+        const {orderId, status} = req.body
+        const updateOrder = await orderJunction.update({
+            status:status
+        },{
+            where:{
+                orderId
+            }
+        }
+    )
+
+        res.send(updateOrder);
+    } catch (error) {
+        res.send({ 
+            errorName:error.name, 
+            errorMessage:error.message 
+        });   
+    }  
+}

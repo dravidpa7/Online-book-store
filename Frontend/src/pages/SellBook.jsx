@@ -54,12 +54,12 @@ function SellBook(){
         <>
             <NavBar/>
             <header className="m-3">
-                <button type="button" className="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                <button type="button" className="btn btn-primary" data-bs-toggle="modal" data-bs-target="#sellbook">
                     Add book
                 </button>
             </header>
 
-            <div className="modal" id="exampleModal" tabIndex="-1">
+            <div className="modal" id="sellbook" tabIndex="-1">
                 <div className="modal-dialog">
                     <div className="modal-content">
                         <div className="modal-header">

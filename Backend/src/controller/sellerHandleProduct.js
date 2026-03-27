@@ -88,7 +88,45 @@ export const modifyProduct = async (req,res) => {
             }
         )
 
-        res.send(resposne)
+        const findOneBook = await handleBooksData.findOne(
+            {
+                    where:{
+                        bookId : bookId
+                    }
+            }
+        )
+        console.log("🚀 ~ modifyProduct out  ~ stock:", stock)
+        if(stock || stock === 0 ){
+            if(stock>0){
+                await handleBooksData.update({
+                        available:true
+                    },
+                    {
+                            where:{
+                                bookId : bookId
+                            }
+                    }
+                )
+            }
+
+            else{
+                console.log("ELSE PART");
+                
+                await handleBooksData.update({
+                        available:false
+                    },
+                    {
+                            where:{
+                                bookId : bookId
+                            }
+                    }
+                )
+            }
+        }
+
+
+        res.status(201).send("Book updated")
+
     } catch (error) {
         res.send(error.message);   
     } 

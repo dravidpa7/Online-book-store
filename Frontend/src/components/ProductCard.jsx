@@ -1,6 +1,50 @@
+import { useState } from "react"
 
-export const ProductCard = function({products}){
+export const ProductCard = function({products, updateBoook,deleteBook}){
     const imagePath = import.meta.env.VITE_FETCH_IMAGE
+    const [bookDetails,setBookDetails] = useState({
+        bookId:"",
+        bookName:"",
+        category:"",
+        price:"",
+        descrption:"",
+        filePath:"",
+        stock:"",
+        sold:"",
+        available:"",
+        updatedBy:""
+    })
+
+    const [selectedFile, setSelectedFile] = useState(null);
+    const [deleteBookId, setDeleteBookId] = useState(null)
+    console.log("🚀 ~ ProductCard ~ deleteBookId: >>>", deleteBookId)
+
+
+    const handleFileChange = (event) => {
+        setSelectedFile(event.target.files[0]);
+    };
+
+    function hadleSetBook(Element){
+        setBookDetails({
+            bookId:Element.bookId,
+            bookName:Element.bookName,
+            category:Element.category,
+            price:Element.price,
+            descrption:Element.descrption,
+            filePath:Element.filePath,
+            stock:Element.stock,
+            sold:Element.sold,
+            available:Element.available,
+            updatedBy:Element.updatedBy
+        })
+
+    }
+
+    function handleChange(e,type){
+        setBookDetails({...bookDetails,[type]:e.target.value})
+    }
+
+
     return(
         <div className="m-3 shadow-lg ">
             <table className="table table-white table-striped p-3">
@@ -44,12 +88,17 @@ export const ProductCard = function({products}){
                                     <td className={Element.available?"text-success":"text-danger"}>{Element.available ? "available" : "not available"}</td>
                                     <td>{Element.updatedBy}</td>
                                     <td>
-                                        <button className="btn btn-primary">
+                                        <button className="btn btn-primary"
+                                            onClick={()=>hadleSetBook(Element)} data-bs-toggle="modal" 
+                                            data-bs-target="#editbook"
+                                            >
                                             <i className="bi bi-pencil-square" />
                                         </button>
                                         </td>
                                         <td>
-                                        <button className="btn btn-danger">
+                                        <button className="btn btn-danger"
+                                            onClick={()=>setDeleteBookId(Element.bookId)} data-bs-toggle="modal" 
+                                            data-bs-target="#deleteBook">
                                             <i className="bi bi-trash" />
                                         </button>
                                     </td>
@@ -60,6 +109,84 @@ export const ProductCard = function({products}){
                 }
                 </tbody>
             </table>
+            <div class="modal fade " id="deleteBook"  tabIndex="-1">
+            <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    Do you need to delete this book
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal" 
+                    onClick={()=>deleteBook(deleteBookId)}>Delete</button>
+                </div>
+                </div>
+            </div>
+        </div>
+            <div class="modal fade " id="editbook"  tabIndex="-1">
+            <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div className="d-flex flex-column">
+                        <label htmlFor="">Book Id</label>
+                        <textarea type="text" defaultValue={bookDetails.bookId} disabled/>
+                    </div>
+                    <div className="d-flex flex-column">
+                        <label htmlFor="">Book Name</label>
+                        <textarea type="text" defaultValue={bookDetails.bookName} disabled/>
+                    </div>
+                    <div className="d-flex flex-column">
+                        <label htmlFor="">Category</label>
+                        <input type="text" defaultValue={bookDetails.category} 
+                               onChange={(e)=>handleChange(e,"category")}/>
+                    </div>
+                    <div className="d-flex flex-column">
+                        <label htmlFor="">Price</label>
+                        <input type="text" defaultValue={bookDetails.price} 
+                        onChange={(e)=>handleChange(e,"price")}/>
+                    </div>
+                    <div className="d-flex flex-column">
+                        <label htmlFor="">Descrption</label>
+                        <textarea type="text" defaultValue={bookDetails.descrption} 
+                        onChange={(e)=>handleChange(e,"descrption")}/>
+                    </div>
+                    <div className="d-flex flex-column">
+                        <label htmlFor="">Cover Image</label>
+                        <input  type="file"
+                                id="image"
+                                accept="image/*"
+                                onChange={handleFileChange}
+                        />
+                    </div>
+                    <div className="d-flex flex-column">
+                        <label htmlFor="">Stock</label>
+                        <input type="text" defaultValue={bookDetails.stock} 
+                        onChange={(e)=>handleChange(e,"stock")}/>
+                    </div>
+                    <div className="d-flex flex-column">
+                        <label htmlFor="">Sold</label>
+                        <input type="text" defaultValue={bookDetails.sold} 
+                        disabled/>
+                    </div>
+                    <div className="d-flex flex-column">
+                        <label htmlFor="">Updated by</label>
+                        <input type="text" defaultValue={bookDetails.updatedBy} disabled/>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" 
+                    onClick={()=>updateBoook(bookDetails)}>Save</button>
+                </div>
+                </div>
+            </div>
+        </div>
         </div>
     )
 }
