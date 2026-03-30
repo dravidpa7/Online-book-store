@@ -130,7 +130,7 @@ function NavBar(){
                         </div>
                         <div className="d-flex flex-column">
                             <label htmlFor="">Password</label>
-                            <input type="text" value={user.password} disabled/>
+                            <input type="text" value={"******"} disabled/>
                         </div>
                         <div className="d-flex flex-column">
                             <label htmlFor="">Role</label>

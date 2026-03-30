@@ -2,7 +2,6 @@ import NavBar from "../components/Navbar"
 import Inputbox from "../components/Inputbox"
 import { useState,useEffect } from "react";
 import axios from "axios";
-import useFetchAllData from "../customHook/useFetchAllData";
 import Card from "../components/Card";
 import PageNotFound from "../ErrorPage/PageNotFound";
 import instance from "../config/axios.config";

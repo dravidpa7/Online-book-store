@@ -3,7 +3,6 @@ import { toast } from 'react-toastify';
 import instance from '../config/axios.config';
 
 const notifyRemove = () => toast.success("Removed from cart");
-const ACCESS_TOKEN = localStorage.getItem('Token')
 
 const filterfunction = (id,setProducts,products) =>{
 
@@ -39,7 +38,6 @@ function Card({
                 sellerActions
                 ,
               }) {
-      console.log("🚀 ~ Card ~ show:", show)
                 
       const navigate = useNavigate();
 
@@ -98,7 +96,7 @@ function Card({
               viweDetail && 
               <button className="btn btn-primary"
                   onClick={()=>getProduct(bookId)}
-                 > viweDetail
+                 > Viwe Details
                 </button>
             }
             {

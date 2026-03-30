@@ -88,7 +88,6 @@ const ProductDescrption = function (){
     
     async function addToCart(data){
          if(!token){
-                    // setDisplay(false)
             login()
             return
         }

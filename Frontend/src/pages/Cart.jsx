@@ -3,7 +3,6 @@ import Card from "../components/Card"
 import PageNotFound from "../ErrorPage/PageNotFound";
 import  instance  from "../config/axios.config";
 import { toast } from "react-toastify";
-import axios from "axios";
 import { useEffect } from "react";
 import { useState } from "react";
 
@@ -12,25 +11,19 @@ const emptyCart = () => toast.warn("Cart minimum has one product");
 
 
 function Cart(){
-    const _END_POINT = '/user/cart'
-
-    const ACCESS_TOKEN = localStorage.getItem('Token')
+  
     const [products, setProducts] = useState([]);
-    console.log("🚀 ~ Cart ~ products:", products)
 
     async function fetchData() {
-        axios.get(import.meta.env.VITE_BASE_URL+_END_POINT,{
-                headers:{
-                    'Authorization':ACCESS_TOKEN
-                }
-            })
-            .then((response)=>{
-                setProducts(response.data);
-            })
-            .catch((err) => {
-                console.info("Error creating post",err.message);
-            });
-        }
+        instance.get(`${import.meta.env.VITE_BASE_URL}/user/cart`)
+                .then((response)=>{
+                    setProducts(response.data);
+                })
+                .catch((err) => {
+                    console.info("Error creating post",err.message);
+                });
+
+      }
 
     useEffect(() => {  
         fetchData()
@@ -47,7 +40,7 @@ function Cart(){
 
     function handlePay(){
         if(products.length != 0){
-            instance.post('http://localhost:3000/api/v1/user/order')
+            instance.post('/user/order')
             .then((response)=>{
                 notify()
                 setProducts([])

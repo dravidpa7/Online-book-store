@@ -2,28 +2,23 @@ import NavBar from "../components/Navbar";
 import bookImg from "../assets/Book.png";
 import Card from "../components/Card";
 import Footer from "../components/Footer";
-import axios from "axios";
+import instance from "../config/axios.config";
 import { useEffect } from "react";
 import { useState } from "react";
 
 
 function Explore() {
-  const _END_POINT = '/products'
-  const ACCESS_TOKEN = localStorage.getItem('Token')
+
   const [products, setProducts] = useState([]);
   
   async function fetchData() {
-    axios.get(import.meta.env.VITE_BASE_URL+_END_POINT,{
-            headers:{
-                'Authorization':ACCESS_TOKEN
-            }
-        })
-        .then((response)=>{
-            setProducts(response.data);
-        })
-        .catch((err) => {
-            console.info("Error creating post",err.message);
-        });
+   instance.get(`${import.meta.env.VITE_BASE_URL}/products`)
+                .then((response)=>{
+                    setProducts(response.data);
+                })
+                .catch((err) => {
+                    console.info("Error creating post",err.message);
+                });
 
       }
 
