@@ -5,27 +5,42 @@ import Footer from "../components/Footer";
 import instance from "../config/axios.config";
 import { useEffect } from "react";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 
 function Explore() {
 
   const [products, setProducts] = useState([]);
-  
-  async function fetchData() {
-   instance.get(`${import.meta.env.VITE_BASE_URL}/products`)
-                .then((response)=>{
-                    setProducts(response.data);
-                })
-                .catch((err) => {
-                    console.info("Error creating post",err.message);
-                });
+  const [searchParams,setSearchParams] = useSearchParams();
+  const queryParamValue = searchParams.get('filter');
+  console.log("🚀 ~ Explore ~ queryParamValue:", queryParamValue)
 
+  
+  async function fetchData(queryParamValue) {
+   console.log("🚀 ~ fetchData ~ searchBookName:", queryParamValue)
+   instance.get(`/user/search?filter=${queryParamValue}`)
+          .then((response)=>{
+              setProducts(response.data);
+          })
+          .catch((err) => {
+              console.info("Error creating post",err.message);
+          });
       }
+  
+  // async function fetchData() {
+  //  instance.get(`/products`)
+  //         .then((response)=>{
+  //             setProducts(response.data);
+  //         })
+  //         .catch((err) => {
+  //             console.info("Error creating post",err.message);
+  //         });
+  //     }
 
   useEffect(() => {  
-      fetchData()
+      fetchData(queryParamValue)
     }
-  , []);
+  , [queryParamValue]);
 
   
 
@@ -36,6 +51,9 @@ function Explore() {
         <div className="row d-flex justify-content-center align-items-center text-center">
           <div className="col my-5">
             <h2>Find Your Favorite — 1200+ Books Available</h2>
+            <input type="search" className="mx-4 w-50 rounded-2 border-white " placeholder=" Search by book name "
+              onChange={(e)=>setSearchParams({filter:e.target.value})}
+            />
           </div>
           <div className="col">
             <img src={bookImg} alt="" />
@@ -53,6 +71,7 @@ function Explore() {
                 bookId={product.bookId}
                 bookName={product.bookName.substring(0, 35)+'...' }
                 price={product.price}
+                category={product.category}
                 filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                 descrption={product.descrption.substring(0, 40)+'...'}
                 buttonName=" View details"

@@ -67,8 +67,8 @@ export const ProductCard = function({products, updateBoook,deleteBook}){
                     {
                     products.length === 0 ? (
                         <tr className="position-absolute top-50 start-50 translate-middle">
-                            <div class="spinner-border text-primary " role="status">
-                                <span class="sr-only"/>
+                            <div className="spinner-border text-primary " role="status">
+                                <span className="sr-only"/>
                             </div>
                         </tr>
                     ) :(
@@ -108,30 +108,30 @@ export const ProductCard = function({products, updateBoook,deleteBook}){
                 }
                 </tbody>
             </table>
-            <div class="modal fade " id="deleteBook"  tabIndex="-1">
-            <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            <div className="modal fade " id="deleteBook"  tabIndex="-1">
+            <div className="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div className="modal-content">
+                <div className="modal-header">
+                    <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body">
+                <div className="modal-body">
                     Do you need to delete this book
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal" 
+                <div className="modal-footer">
+                    <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" className="btn btn-danger" data-bs-dismiss="modal" 
                     onClick={()=>deleteBook(deleteBookId)}>Delete</button>
                 </div>
                 </div>
             </div>
         </div>
-            <div class="modal fade " id="editbook"  tabIndex="-1">
-            <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            <div className="modal fade " id="editbook"  tabIndex="-1">
+            <div className="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div className="modal-content">
+                <div className="modal-header">
+                    <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body">
+                <div className="modal-body">
                     <div className="d-flex flex-column">
                         <label htmlFor="">Book Id</label>
                         <textarea type="text" defaultValue={bookDetails.bookId} disabled/>
@@ -185,9 +185,9 @@ export const ProductCard = function({products, updateBoook,deleteBook}){
                         <input type="text" defaultValue={bookDetails.updatedBy} disabled/>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" 
+                <div className="modal-footer">
+                    <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" className="btn btn-primary" data-bs-dismiss="modal" 
                     onClick={()=>updateBoook(bookDetails)}>Save</button>
                 </div>
                 </div>

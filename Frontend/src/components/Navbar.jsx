@@ -34,13 +34,15 @@ function NavBar(){
     }
 
     async function fetchData() {
-        instance.get(`${import.meta.env.VITE_BASE_URL}/user/profileinfo`)
+        if (ACCESS_TOKEN) {
+            instance.get(`/user/profileinfo`)
                 .then((response)=>{
                     setUser(response.data);
                 })
                 .catch((err) => {
                     console.info("Error creating post",err.message);
                 });
+        }
     } 
     useEffect(()=>{
         fetchData()
@@ -64,7 +66,7 @@ function NavBar(){
                             </li>:''
                         }
                         <li className="nav-item  mx-lg-4">
-                            <Link to="/explore" className="nav-link">Explore</Link>
+                            <Link to="/explore?filter=" className="nav-link">Explore</Link>
                         </li>
                         {/* {
                             ACCESS_TOKEN ?
@@ -108,13 +110,13 @@ function NavBar(){
                     </ul>
                 </div>
             </div>
-            <div class="modal fade " id="profile"  tabIndex="-1">
-                <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
-                    <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            <div className="modal fade " id="profile"  tabIndex="-1">
+                <div className="modal-dialog position-absolute top-50 start-50 translate-middle">
+                    <div className="modal-content">
+                    <div className="modal-header">
+                        <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
                     </div>
-                    <div class="modal-body">
+                    <div className="modal-body">
                         <div className="d-flex flex-row justify-content-evenly">
                             <span>Status</span>
                             <span className={user.status?"text-danger":"text-success"}>

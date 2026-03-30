@@ -18,13 +18,17 @@ function SellBook(){
     const userRole = localStorage.getItem('role')
     const [selectedFile, setSelectedFile] = useState(null);
     const [fetchProduct, setFetchProduct] = useState([])
+    const [updateStockCount, setUpdateStockCount] = useState({
+        bookId:'',
+        updateCount:0
+    })
 
     const handleFileChange = (event) => {
         setSelectedFile(event.target.files[0]);
     };
 
     async function fetchData() {     
-        instance.get(`${import.meta.env.VITE_BASE_URL}/seller/products`)
+        instance.get(`/seller/products`)
                 .then((response)=>{
                     setFetchProduct(response.data);
                 })
@@ -46,7 +50,21 @@ function SellBook(){
     formData.append("stock", bookDetail.stock );
 
     function deleteBook(bookId){
-        instance.delete(`${import.meta.env.VITE_BASE_URL}/admin/products/${bookId}`)
+        instance.delete(`/admin/products/${bookId}`)
+        .then(()=>{
+                fetchData()
+            })
+            .catch((err) => {
+                console.info("Error creating post",err.message);
+            });
+    }
+
+    function updateStock(updateStockCount){
+        console.log("working");
+        
+        console.log(updateStockCount);
+        
+        instance.post(`/seller/update`,updateStockCount)
         .then(()=>{
                 fetchData()
             })
@@ -96,13 +114,14 @@ function SellBook(){
                                 setterFunction = {setBookDetail}
                                 id= {"bookName"}
                             />
-                            <Inputbox
-                                inputType = {"text"}
-                                placeHolder = {"Enter Book category"}
-                                intialValue = {bookDetail}
-                                setterFunction = {setBookDetail}
-                                id= {"category"}
-                            />
+                            <label htmlFor="category">Choose a category:</label>
+                            <select name="category" id="category"  required defaultValue={bookDetail.category}
+                            onChange={e=>setBookDetail({...bookDetail,category:e.target.value})}>
+                                <option value="Art">Art</option>
+                                <option value="Coding">Coding</option>
+                                <option value="Design">Design</option>
+                                <option value="Life">Life</option>
+                            </select>
 
                             <Inputbox
                                 inputType = {"number"}
@@ -163,6 +182,9 @@ function SellBook(){
                     sellerActions={true}
                     available={product.available}
                     deleteBook={deleteBook}
+                    setUpdateStockCount={setUpdateStockCount}
+                    updateStockfunc= {updateStock}
+                    updateStockCount={updateStockCount}
                 />
                 ))
             )}

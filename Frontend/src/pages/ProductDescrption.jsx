@@ -127,6 +127,7 @@ const ProductDescrption = function (){
                     stock={product.stock}
                     addToCart={addToCart}
                     display={display}
+                    category={product.category}
                 />)
             }
         </>

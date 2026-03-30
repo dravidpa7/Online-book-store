@@ -79,31 +79,31 @@ export const  OrderCard = function ({orders,deleteOrder,updateOrder}) {
             }
         </tbody>
       </table>
-      <div class="modal fade " id="deleteOrder"  tabIndex="-1">
-            <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      <div className="modal fade " id="deleteOrder"  tabIndex="-1">
+            <div className="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div className="modal-content">
+                <div className="modal-header">
+                    <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body">
+                <div className="modal-body">
                     Do you need to delete this order
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal" 
+                <div className="modal-footer">
+                    <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" className="btn btn-danger" data-bs-dismiss="modal" 
                     onClick={()=>deleteOrder(deleteOrderId)}>Delete</button>
                 </div>
                 </div>
             </div>
         </div>
 
-        <div class="modal fade " id="editProfile"  tabIndex="-1">
-            <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <div className="modal fade " id="editProfile"  tabIndex="-1">
+            <div className="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div className="modal-content">
+                <div className="modal-header">
+                    <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body d-flex flex-column justify-content-start align-items-start">
+                <div className="modal-body d-flex flex-column justify-content-start align-items-start">
                     <div>
                         <label htmlFor=""> Order id </label>
                         <input className="w-100" type="text" value={orderDetails.orderId} disabled/>
@@ -126,9 +126,9 @@ export const  OrderCard = function ({orders,deleteOrder,updateOrder}) {
                         <input className="w-100" type="text" value={orderDetails.date} disabled/>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" 
+                <div className="modal-footer">
+                    <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" className="btn btn-primary" data-bs-dismiss="modal" 
                     onClick={()=>{
                         updateOrder(status)
                         setStatus({

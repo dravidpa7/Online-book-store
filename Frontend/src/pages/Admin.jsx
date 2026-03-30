@@ -24,7 +24,7 @@ export const AdminPanel = () =>{
 
     async function fetchData() {
         
-        instance.get(`${import.meta.env.VITE_BASE_URL}/admin/order`)
+        instance.get(`/admin/order`)
                 .then((response)=>{
                     setOrders(response.data);
                 })
@@ -32,7 +32,7 @@ export const AdminPanel = () =>{
                     console.info("Error creating post",err.message);
                 });
 
-        instance.get(`${import.meta.env.VITE_BASE_URL}/admin/users`)
+        instance.get(`/admin/users`)
             .then((response)=>{
                 setUsers(response.data);
             })
@@ -40,7 +40,7 @@ export const AdminPanel = () =>{
                 console.info("Error creating post",err.message);
             });
                 
-        instance.get(`${import.meta.env.VITE_BASE_URL}/admin/products`)
+        instance.get(`/admin/products`)
             .then((response)=>{
                 setProducts(response.data);
             })
@@ -57,7 +57,7 @@ export const AdminPanel = () =>{
 
 
     function deleteOrder(orderId){
-        instance.delete(`${import.meta.env.VITE_BASE_URL}/admin/order/${orderId}`)
+        instance.delete(`/admin/order/${orderId}`)
         .then(()=>{
                 fetchData()
             })
@@ -67,7 +67,7 @@ export const AdminPanel = () =>{
     }
 
     function updateOrder(data){
-        instance.patch(`${import.meta.env.VITE_BASE_URL}/admin/order`,data)
+        instance.patch(`/admin/order`,data)
         .then(()=>{
                 fetchData()
             })
@@ -77,7 +77,7 @@ export const AdminPanel = () =>{
     }
 
     function updateBoook(data){
-        instance.post(`${import.meta.env.VITE_BASE_URL}/admin/products`,data)
+        instance.post(`/admin/products`,data)
         .then(()=>{
                 fetchData()
             })
@@ -87,7 +87,7 @@ export const AdminPanel = () =>{
     }
 
     function deleteBook(bookId){
-        instance.delete(`${import.meta.env.VITE_BASE_URL}/admin/products/${bookId}`)
+        instance.delete(`/admin/products/${bookId}`)
         .then(()=>{
                 fetchData()
             })
@@ -97,7 +97,7 @@ export const AdminPanel = () =>{
     }
 
     function updateUserDetails(data){
-        instance.patch(`${import.meta.env.VITE_BASE_URL}/admin/edituser`,data)
+        instance.patch(`/admin/edituser`,data)
         .then(()=>{
                 fetchData()
             })
@@ -107,7 +107,7 @@ export const AdminPanel = () =>{
     }
 
     function deleteUser(userId){
-        instance.delete(`${import.meta.env.VITE_BASE_URL}/admin/deleteuser/${userId}`)
+        instance.delete(`/admin/deleteuser/${userId}`)
         .then(()=>{
                 fetchData()
             })

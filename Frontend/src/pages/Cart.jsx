@@ -15,7 +15,7 @@ function Cart(){
     const [products, setProducts] = useState([]);
 
     async function fetchData() {
-        instance.get(`${import.meta.env.VITE_BASE_URL}/user/cart`)
+        instance.get(`/user/cart`)
                 .then((response)=>{
                     setProducts(response.data);
                 })
