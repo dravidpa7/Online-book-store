@@ -75,30 +75,30 @@ export const UserCard = function ({users,updateUserDetails,deleteUser}){
                 }
             </tbody>
         </table>
-         <div class="modal fade " id="deleteUser"  tabIndex="-1">
-            <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+         <div className="modal fade " id="deleteUser"  tabIndex="-1">
+            <div className="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div className="modal-content">
+                <div className="modal-header">
+                    <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body">
+                <div className="modal-body">
                     Do you need to delete this user
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal" 
+                <div className="modal-footer">
+                    <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" className="btn btn-danger" data-bs-dismiss="modal" 
                     onClick={()=>deleteUser(userId)}>Delete</button>
                 </div>
                 </div>
             </div>
         </div>
-        <div class="modal fade " id="editUserProfile"  tabIndex="-1">
-            <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <div className="modal fade " id="editUserProfile"  tabIndex="-1">
+            <div className="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div className="modal-content">
+                <div className="modal-header">
+                    <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body">
+                <div className="modal-body">
                     <div className="d-flex flex-row justify-content-evenly">
                         <span>Status</span>
                         <span className={user.status?"text-success":"text-danger"}>
@@ -128,9 +128,9 @@ export const UserCard = function ({users,updateUserDetails,deleteUser}){
                         </select> 
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" 
+                <div className="modal-footer">
+                    <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" className="btn btn-primary" data-bs-dismiss="modal" 
                     onClick={()=>updateUserDetails(user)}>Save</button>
                 </div>
                 </div>

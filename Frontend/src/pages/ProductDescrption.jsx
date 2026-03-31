@@ -88,7 +88,6 @@ const ProductDescrption = function (){
     
     async function addToCart(data){
          if(!token){
-                    // setDisplay(false)
             login()
             return
         }
@@ -128,6 +127,7 @@ const ProductDescrption = function (){
                     stock={product.stock}
                     addToCart={addToCart}
                     display={display}
+                    category={product.category}
                 />)
             }
         </>

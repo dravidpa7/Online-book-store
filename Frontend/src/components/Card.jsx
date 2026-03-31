@@ -3,7 +3,6 @@ import { toast } from 'react-toastify';
 import instance from '../config/axios.config';
 
 const notifyRemove = () => toast.success("Removed from cart");
-const ACCESS_TOKEN = localStorage.getItem('Token')
 
 const filterfunction = (id,setProducts,products) =>{
 
@@ -33,13 +32,15 @@ function Card({
                 available,
                 show,
                 stock,
+                category,
                 addToCart,
                 display=true,
                 deleteBook,
-                sellerActions
-                ,
+                sellerActions,
+                setUpdateStockCount,
+                updateStockfunc,
+                updateStockCount
               }) {
-      console.log("🚀 ~ Card ~ show:", show)
                 
       const navigate = useNavigate();
 
@@ -73,6 +74,7 @@ function Card({
           width={200}
         />
         <div className="card-body">
+          {show && <p className='badge text-center bg-primary text-white '>category : {category}</p>}
           {price && <h5 className="card-title fw-bold">{bookName}</h5>}
           {show && (available ? <p className='text-success'>In stock - {stock}</p> :  <p className='text-danger'>out of stock</p>)}
           <p className="card-text fw-bold">${price}</p>
@@ -98,7 +100,7 @@ function Card({
               viweDetail && 
               <button className="btn btn-primary"
                   onClick={()=>getProduct(bookId)}
-                 > viweDetail
+                 > Viwe Details
                 </button>
             }
             {
@@ -108,12 +110,42 @@ function Card({
                     onClick={()=>deleteBook(bookId)}> Remove product
                   </button>
                   <button className="btn btn-primary m-1"
-                  
+                  data-bs-toggle="modal" 
+                  data-bs-target="#deleteOrder"
                   > update stock </button>
                 </div>
             }
         </div>
       </div>
+      <div className="modal fade " id="deleteOrder"  tabIndex="-1">
+            <div className="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div className="modal-content">
+                <div className="modal-header">
+                    <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div className="modal-body">
+                    <input type="number" onChange={(e)=>{
+                      if(e.target.value > 0){
+                        setUpdateStockCount({bookId:bookId, updateCount:Number(e.target.value)})
+                      }
+                    }
+                    }/>
+                </div>
+                <div className="modal-footer">
+                    <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" className="btn btn-primary" data-bs-dismiss="modal" 
+                    onClick={()=>{
+                      updateStockfunc(updateStockCount)
+                      setUpdateStockCount({
+                        bookId:"",
+                        updateCount:0
+                      })
+                    }}>save</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
     </>
   );
 }

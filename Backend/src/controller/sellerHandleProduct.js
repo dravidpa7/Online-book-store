@@ -153,11 +153,41 @@ export const getOwnBook = async (req,res) => {
         const getOwnBook = await handleBooksData.findAll({
             where:{
                 updatedBy:userId
-            }
+            },
         })
 
         res.send(getOwnBook)
     } catch (error) {
         res.send(error.message);   
     } 
+}
+
+
+export const updateStock = async (req,res) => {
+    try {
+
+        const {bookId, updateCount} = req.body 
+        const findBook = await handleBooksData.findOne({
+            where:{
+                bookId: bookId
+            },
+            raw:true
+        })
+
+        await handleBooksData.update(
+            {
+                stock: findBook.stock + updateCount
+            },
+            {
+                where:{
+                    bookId: bookId
+                }
+            }
+        )
+
+        res.status(200).send('book updated')
+
+    } catch (error) {
+        res.send(error.message);   
+    }  
 }

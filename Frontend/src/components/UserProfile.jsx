@@ -1,13 +1,13 @@
 
 export const UserProfile = function({user}) {
     return(
-        <div class="modal fade " id="editUserProfile"  tabIndex="-1">
-            <div class="modal-dialog position-absolute top-50 start-50 translate-middle">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <div className="modal fade " id="editUserProfile"  tabIndex="-1">
+            <div className="modal-dialog position-absolute top-50 start-50 translate-middle">
+                <div className="modal-content">
+                <div className="modal-header">
+                    <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body">
+                <div className="modal-body">
                     <div className="d-flex flex-row justify-content-evenly">
                         <span>Status</span>
                         <span className="text-success">{user.status}</span>

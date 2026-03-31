@@ -13,20 +13,10 @@ import Orders from './pages/Order';
 import { OrderCancelled } from './ErrorPage/OrderCanelled';
 import { AdminPanel } from './pages/Admin';
 import { AdminDashBoard } from './pages/AdminDashBoard';
+import {ProtectedRoutes, SellerRoutes, AdminRoutes} from './utils/ProtectedRoutes';
 
 function App() {
-  const userRole = localStorage.getItem('role')
-  let SELLER_ACCESS = false
-  let ADMIN_ACCESS = false
 
-  if (userRole == 'seller' || userRole == 'admin'){
-    SELLER_ACCESS =true
-    ADMIN_ACCESS =true
-
-  }
-  if (userRole == 'admin'){
-    ADMIN_ACCESS =true
-  }
   return (
     <>
       <BrowserRouter>
@@ -37,13 +27,19 @@ function App() {
               <Route path="/bookofday" element={<Bookofday />} />
               <Route path="/explore" element={<Explore />} />
               <Route path="/explore/:id" element={<ProductDescrption />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/personalization" element={<Personalization/>}/>
-              <Route path='/order' element={<Orders/>}/>
-              <Route path='/order/:id' element={<OrderCancelled/>}/>
-              {SELLER_ACCESS && <Route path="/sellbook" element={<SellBook/>}/>}
-              { <Route path="/admin" element={<AdminPanel/>}/>}
-              { <Route path="/dashboard" element={<AdminDashBoard/>}/>}
+              <Route element={<ProtectedRoutes/>}>
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/personalization" element={<Personalization/>}/>
+                <Route path='/order' element={<Orders/>}/>
+                <Route path='/order/:id' element={<OrderCancelled/>}/>
+                <Route element ={<SellerRoutes/>}>
+                  <Route path="/sellbook" element={<SellBook/>}/>
+                </Route>
+                <Route element={<AdminRoutes/>}>
+                  <Route path="/admin" element={<AdminPanel/>}/>
+                  <Route path="/dashboard" element={<AdminDashBoard/>}/>
+                </Route>
+              </Route>
               <Route path="*" element={<PageNotFound />} />
           </Routes>
       </BrowserRouter>

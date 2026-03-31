@@ -3,7 +3,7 @@ import handleBooksData from "../model/CreateBook.js";
 export const getProductDetails = async (req,res) => {
     try{
         const productDetails = await handleBooksData.findAll({
-
+            raw:true
         })
         console.log("🚀 ~ getProductDetails ~ productDetails:", productDetails)
 

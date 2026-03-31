@@ -2,37 +2,28 @@ import NavBar from "../components/Navbar";
 import bookImg from "../assets/Book.png";
 import Card from "../components/Card";
 import Footer from "../components/Footer";
-import axios from "axios";
 import { useEffect } from "react";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { fetchData,fetchProductData} from "../utils/HandleRequest";
 
 
 function Explore() {
-  const _END_POINT = '/products'
-  const ACCESS_TOKEN = localStorage.getItem('Token')
+  
   const [products, setProducts] = useState([]);
-  
-  async function fetchData() {
-    axios.get(import.meta.env.VITE_BASE_URL+_END_POINT,{
-            headers:{
-                'Authorization':ACCESS_TOKEN
-            }
-        })
-        .then((response)=>{
-            setProducts(response.data);
-        })
-        .catch((err) => {
-            console.info("Error creating post",err.message);
-        });
-
-      }
-
+  const [searchParams,setSearchParams] = useSearchParams('');
+  const queryParamValue = searchParams.get('filter');
+    
   useEffect(() => {  
-      fetchData()
-    }
-  , []);
-
+    fetchData(queryParamValue,setProducts)
+  },[queryParamValue]);
   
+  useEffect(()=>{    
+    async function fetch(){
+      await fetchProductData(setProducts)
+    }
+    fetch()
+  },[])
 
   return (
     <>
@@ -41,6 +32,9 @@ function Explore() {
         <div className="row d-flex justify-content-center align-items-center text-center">
           <div className="col my-5">
             <h2>Find Your Favorite — 1200+ Books Available</h2>
+            <input type="search" className="mx-4 w-50 rounded-2 border-white " placeholder=" Search by book name "
+              onChange={(e)=>setSearchParams({filter:e.target.value})}
+            />
           </div>
           <div className="col">
             <img src={bookImg} alt="" />
@@ -58,6 +52,7 @@ function Explore() {
                 bookId={product.bookId}
                 bookName={product.bookName.substring(0, 35)+'...' }
                 price={product.price}
+                category={product.category}
                 filePath={import.meta.env.VITE_FETCH_IMAGE+product.filePath}
                 descrption={product.descrption.substring(0, 40)+'...'}
                 buttonName=" View details"

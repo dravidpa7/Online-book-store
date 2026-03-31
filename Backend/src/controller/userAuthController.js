@@ -52,6 +52,9 @@ export const userLogin = async(req,res)=>{
             })
         }
 
+        currentUser.active = true;
+        await currentUser.save();
+
         const isCorrectPassword = await bcrypt.compare(password,currentUser.password) 
 
         if (isCorrectPassword) {
@@ -78,13 +81,17 @@ export const userLogin = async(req,res)=>{
 
 export const userLogout = async (req , res)=>{
     try {
-        const userId = req.body.userId
+        console.log("🚀 ~ userLogout ~ req:", req)
+        const userId = req.user.userId
 
         const currentUser = await UserData.findOne({
-            where: { userId },
+            where: { 
+                userId:userId
+             },
         });
+        console.log("🚀 ~ userLogout ~ currentUser:", currentUser)
 
-        if(userId == currentUser.userId){
+        if(userId == currentUser.dataValues.userId){
             currentUser.active = false;
             await currentUser.save();
             return res.send(currentUser).status(200)
@@ -100,6 +107,7 @@ export const userLogout = async (req , res)=>{
 
 export const getCurrentUserProfile = async (req,res) => {
     try {
+        console.log("🚀 ~ getCurrentUserProfile ~ req:", req)
         const userId = req.user.userId
 
         const currentUser = await UserData.findOne({

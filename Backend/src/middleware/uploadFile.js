@@ -9,7 +9,6 @@ const storage = multer.diskStorage({
       cb(null, path.join(__dirname,'/src/uploads'))
     },
     filename: (req, file, cb) => {
-      console.log("🚀 ~ storage:", file.originalname)
       cb(null, file.fieldname + '-' + Date.now() + path.extname(file.originalname))
     }
   });
