@@ -74,9 +74,9 @@ function Card({
           width={200}
         />
         <div className="card-body">
+          {show && <p className='badge text-center bg-primary text-white '>category : {category}</p>}
           {price && <h5 className="card-title fw-bold">{bookName}</h5>}
           {show && (available ? <p className='text-success'>In stock - {stock}</p> :  <p className='text-danger'>out of stock</p>)}
-          {show && <p className='badge text-center bg-primary text-white '>category : {category}</p>}
           <p className="card-text fw-bold">${price}</p>
           {count && <p>count : {count}</p> }
           <p>{descrption}</p>

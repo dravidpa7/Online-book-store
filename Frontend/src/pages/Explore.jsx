@@ -2,47 +2,28 @@ import NavBar from "../components/Navbar";
 import bookImg from "../assets/Book.png";
 import Card from "../components/Card";
 import Footer from "../components/Footer";
-import instance from "../config/axios.config";
 import { useEffect } from "react";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { fetchData,fetchProductData} from "../utils/HandleRequest";
 
 
 function Explore() {
-
+  
   const [products, setProducts] = useState([]);
-  const [searchParams,setSearchParams] = useSearchParams();
+  const [searchParams,setSearchParams] = useSearchParams('');
   const queryParamValue = searchParams.get('filter');
-  console.log("🚀 ~ Explore ~ queryParamValue:", queryParamValue)
-
-  
-  async function fetchData(queryParamValue) {
-   console.log("🚀 ~ fetchData ~ searchBookName:", queryParamValue)
-   instance.get(`/user/search?filter=${queryParamValue}`)
-          .then((response)=>{
-              setProducts(response.data);
-          })
-          .catch((err) => {
-              console.info("Error creating post",err.message);
-          });
-      }
-  
-  // async function fetchData() {
-  //  instance.get(`/products`)
-  //         .then((response)=>{
-  //             setProducts(response.data);
-  //         })
-  //         .catch((err) => {
-  //             console.info("Error creating post",err.message);
-  //         });
-  //     }
-
+    
   useEffect(() => {  
-      fetchData(queryParamValue)
-    }
-  , [queryParamValue]);
-
+    fetchData(queryParamValue,setProducts)
+  },[queryParamValue]);
   
+  useEffect(()=>{    
+    async function fetch(){
+      await fetchProductData(setProducts)
+    }
+    fetch()
+  },[])
 
   return (
     <>

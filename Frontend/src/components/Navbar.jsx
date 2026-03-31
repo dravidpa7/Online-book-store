@@ -73,7 +73,7 @@ function NavBar(){
                             </li>:''
                         }
                         <li className="nav-item  mx-lg-4">
-                            <Link to="/explore?filter=" className="nav-link">Explore</Link>
+                            <Link to="/explore" className="nav-link">Explore</Link>
                         </li>
                         {/* {
                             ACCESS_TOKEN ?

@@ -5,6 +5,7 @@ import { createNewuser, deleteUser, updateUser ,getAllUsers} from "../controller
 import verifyToken from "../middleware/verifyToken.js";
 import { getOrderDetails ,deleteOrder, updateOrder} from "../controller/adminOrderController.js";
 import { checkUserAdmin } from "../middleware/userRole.js";
+import { dashBoardData } from "../controller/adminDashBoard.js";
 
 const adminRoutes = express.Router();
 
@@ -13,6 +14,7 @@ adminRoutes.delete('/deleteuser/:id',verifyToken,checkUserAdmin,deleteUser);
 adminRoutes.patch('/edituser',verifyToken,checkUserAdmin,updateUser)
 adminRoutes.get('/users',verifyToken,checkUserAdmin,getAllUsers)
 
+adminRoutes.get('/dashboard',verifyToken,checkUserAdmin,dashBoardData)
 adminRoutes.post('/post',verifyToken,checkUserAdmin,FileMiddleWare.upload.single('file'),postBook);
 adminRoutes.get('/products',verifyToken,checkUserAdmin,getProducts)
 adminRoutes.post('/products',verifyToken,checkUserAdmin,modifyProduct)

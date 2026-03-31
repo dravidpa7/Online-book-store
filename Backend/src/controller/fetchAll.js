@@ -35,12 +35,13 @@ export const getdata = async (req,res) => {
 
 export const search = async (req,res) => {
     try {
-        const {filter,bookCategory} = req.query
-
+        let {filter,bookCategory} = req.query
+        bookCategory =["life","coding","test"]
+        
         const response = await handleBooksData.findAll({
             where:{
                 bookName:{[Op.like]:`%${filter}%`},
-                // category:['life','coding']
+                // category:{[Op.in]: bookCategory}
             }
         })
 
