@@ -11,9 +11,10 @@ const userRoutes = express.Router();
 
 userRoutes.post('/signup',userSignUp);
 userRoutes.post('/login',userLogin);
-userRoutes.post('/logout',userLogout);
 userRoutes.get('/data',getdata);
 userRoutes.get('/search',search)
+
+userRoutes.post('/logout',verifyToken,userLogout);
 
 userRoutes.get('/profileinfo',verifyToken,getCurrentUserProfile)
 userRoutes.get('/cart',verifyToken,checkUserBuyer,getCartItems)

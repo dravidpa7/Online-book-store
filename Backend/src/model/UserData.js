@@ -15,6 +15,7 @@ const UserData = dbConfiq.define(
         },
         mail: {
             type: DataTypes.STRING,
+            unique:true,
             allowNull: false,
         },
         role:{

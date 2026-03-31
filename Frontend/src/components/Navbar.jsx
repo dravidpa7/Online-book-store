@@ -27,10 +27,17 @@ function NavBar(){
     const navigate = useNavigate();
 
     function removeToken(){
-        localStorage.removeItem('Token')
-        localStorage.removeItem('role')
-        navigate('/')
-        location.reload()   
+        instance.post('/user/logout')
+            .then((res)=>{
+                console.log(res);
+                localStorage.removeItem('Token')
+                localStorage.removeItem('role')
+                navigate('/')
+                location.reload()   
+            })
+            .catch((err) => {
+                    console.info("Error creating post",err.message);
+                });
     }
 
     async function fetchData() {
